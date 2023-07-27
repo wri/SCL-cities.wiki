@@ -2,28 +2,38 @@
 
 ## Vegetated area within metropolitan boundaries
 ### Overview
+
 ### Data sources
 #### Metropolitan boundaries
-Add info about Urban Extent dataset
+(Add info about Urban Extent dataset.)
 #### Vegetation
-Add info about ESA Worldcover
+We used the 2020 [ESA WorldCover](https://developers.google.com/earth-engine/datasets/catalog/ESA_WorldCover_v100) v100 vegetation-classification dataset to identify vegetated land. WorldCover 
 ### Calculation
 ### Limitations
 
 ## Outward expansion of built-up area over time
 ### Overview
 ### Data sources
+#### Metropolitan boundaries
+#### Built-up area
+#### Population
 ### Calculation
 ### Limitations
 
 ## Change in average height of urban buildings over time
 ### Overview
 ### Data sources
+#### Metropolitan boundaries
+#### Built-up volume area
+#### Population
 ### Calculation
 ### Limitations
 
 ## Urban GHG emissions per capita
 ### Overview
 ### Data sources
+#### Metropolitan boundaries
+#### GHG emissions
+#### Population
 ### Calculation
 ### Limitations
