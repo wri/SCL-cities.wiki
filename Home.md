@@ -11,7 +11,7 @@ We used the 2020 [ESA WorldCover](https://developers.google.com/earth-engine/dat
 ### Calculation
 For each country, we calculated this indicator as...
 
-$$ \sum_u{{vegarea_u} / \sum_u{totalarea_u} $$
+$$ \sum_u{vegarea_u} / \sum_u{totalarea_u} $$
  
 or the vegetated area summed over all the country's urban extents, divided by the total area summed over all urban extents.
 ### Limitations
