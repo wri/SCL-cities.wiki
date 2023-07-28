@@ -9,11 +9,11 @@
 #### Vegetation
 We used the 2020 [ESA WorldCover](https://developers.google.com/earth-engine/datasets/catalog/ESA_WorldCover_v100) v100 vegetation-classification dataset to identify vegetated land. WorldCover classifies each 10m-by-10m parcel of the earth's surface into one of eleven classes. We included these classes as vegetated areas: _tree cover_, _shrubland_, _grassland_, _cropland_, _herbaceous wetland_, _mangroves_, and _moss and lichen_. We excluded these classes: _built-up_, _bare / sparse vegetation_, _snow and ice_, and _permanent water bodies_.
 ### Calculation
-For each country, we calculated this indicator as:
+For each country, we calculated this indicator as...
 
-$$ \sum_u{A_{veg} / A_{total}} $$
+$$ \sum_u{{vegarea_u} / \sum_u{totalarea_u} $$
  
-For each urban area defined in the Urban Extents dataset, we calculated the area of land classified as vegetated and the total area. For each country, we summed the vegetated area over all of the country's urban extents, and we also summed the total areas of the urban extents. The indicator is the quotient A<sub>veg</sub> ÷ A<sub>total</sub>.
+or the vegetated area summed over all the country's urban extents, divided by the total area summed over all urban extents.
 ### Limitations
 
 ## Outward expansion of built-up area over time
