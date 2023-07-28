@@ -13,8 +13,11 @@ For each country, we calculated this indicator as...
 
 $$ \sum_u{vegarea_u} / \sum_u{totalarea_u} $$
  
-or the vegetated area summed over all the country's urban extents, divided by the total area summed over all urban extents.
+or the vegetated area summed over all the country's urban extents, divided by the total area summed over all urban extents. Area calculations were carried out in Google Earth Engine.
 ### Limitations
+
+* WorldCover vegetation classification is based on machine-learning analysis of satellite imagery. It is subject to error due to misclassification, as well as limited spatial and temporal resolution.
+* We included cropland as vegetated land. Croplands function similarly to naturally vegetated lands in some respects--for example, in flood mitigation and in providing hospitable habitat for some bird, insects, and small mammals. However, croplands are often subject to intensive mechanical and chemical treatments and are often not vegetated at all.
 
 ## Outward expansion of built-up area over time
 ### Overview
