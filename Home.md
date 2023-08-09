@@ -28,7 +28,11 @@ _Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://
 _Built-up area_ The Global Human Settlement Layer [GHS-BUILT-S](https://ghsl.jrc.ec.europa.eu/datasets.php#inline-nav-ghs_buS2023), which describe the area of built-up surfaces at a 10-meter resolution (Pesaresi and Politis 2023). Data are based on anaysis of Sentinel-2 satellite imagery.
 
 ### Calculation
+1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
+1. For each country for each of the years in question, we clipped the built-area raster to the geometry of the country's urban extents. The country's built-area is the sum of the built-area raster pixel values within the urban-extent geometries.
+1. We calculated population similarly, by summing the population raster pixel values within the urban-extent geometries.
 ### Limitations
+* The urban-extent, population, and built-area datasets are all based on automated analyses of satellite imagery. They are subject to unavoidable error due to limitations of machine-learning methods in general. The data here should be used only to identify trends and estimate magnitudes of trends. The exact values should not be relied on.
 
 ## Change in average height of urban buildings over time
 ### Overview
