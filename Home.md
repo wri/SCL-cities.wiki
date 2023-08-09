@@ -7,24 +7,20 @@
 #### Metropolitan boundaries
 (Add info about Urban Extent dataset.)
 #### Vegetation
-We used the 2020 [ESA WorldCover](https://developers.google.com/earth-engine/datasets/catalog/ESA_WorldCover_v100) v100 vegetation-classification dataset to identify vegetated land. WorldCover classifies each 10m-by-10m parcel of the earth's surface into one of eleven classes. We included these classes as vegetated areas: _tree cover_, _shrubland_, _grassland_, _cropland_, _herbaceous wetland_, _mangroves_, and _moss and lichen_. We excluded these classes: _built-up_, _bare / sparse vegetation_, _snow and ice_, and _permanent water bodies_.
+(Add info about NDVI dataset.)
+
 ### Calculation
-For each country, we calculated this indicator as...
 
-$$ \sum_u{vegarea_u} / \sum_u{totalarea_u} $$
- 
-or the vegetated area summed over all the country's urban extents, divided by the total area summed over all urban extents. Area calculations were carried out in Google Earth Engine.
-### Limitations
 
-* WorldCover vegetation classification is based on machine-learning analysis of satellite imagery. It is subject to error due to misclassification, as well as limited spatial and temporal resolution.
-* We included cropland as vegetated land. Croplands function similarly to naturally vegetated lands in some respects--for example, in flood mitigation and in providing hospitable habitat for some bird, insects, and small mammals. However, croplands are often subject to intensive mechanical and chemical treatments and are often not vegetated at all.
 
 ## Outward expansion of built-up area over time
 ### Overview
 ### Data sources
-#### Metropolitan boundaries
-#### Built-up area
-#### Population
+
+#### *Country boundaries* The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. It is based on We used the detailed 2017 version as stored in Google Earth Engine.
+#### *Population* [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2015 and 2020 data as stored in Google Earth Engine.
+#### *Built-up area* The Global Human Settlement Layer [GHS-BUILT-S](https://ghsl.jrc.ec.europa.eu/datasets.php#inline-nav-ghs_buS2023), which describe the area of built-up surfaces at a 10-meter resolution (Pesaresi and Politis 2023). Data are based on anaysis of Sentinel-2 satellite imagery.
+
 ### Calculation
 ### Limitations
 
@@ -45,3 +41,7 @@ or the vegetated area summed over all the country's urban extents, divided by th
 #### Population
 ### Calculation
 ### Limitations
+
+### References
+Pesaresi M. and P. Politis. 2023. GHS-BUILT-S R2023A - GHS built-up surface grid, derived from Sentinel2 composite and Landsat, multitemporal (1975-2030) European Commission, Joint Research Centre (JRC)
+PID:[ http://data.europa.eu/89h/9f06f36f-4b11-47ec-abb0-4f8b7b1d72ea](http://data.europa.eu/89h/9f06f36f-4b11-47ec-abb0-4f8b7b1d72ea), doi:[10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA](https://doi.org/10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA)
