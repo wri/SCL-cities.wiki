@@ -2,12 +2,12 @@
 
 
 
-## **CTY-1**: Urban population density
+## CTY-1: Urban population density
 
-## *CTY-3**: Share of urban area in slums or informal settlements
+## CTY-3: Share of urban area in slums or informal settlements
 
 
-## **CTY-4**: Urban GHG emissions per capita
+## CTY-4: Urban GHG emissions per capita
 ### Overview
 ### Data sources
 _Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. It is based on We used the detailed 2017 version as stored in Google Earth Engine.
@@ -22,7 +22,7 @@ _GHG emissions_
 ### Limitations
 
 
-## **CTY-5**: Outward expansion of built-up area over time
+## CTY-5: Outward expansion of built-up area over time
 ### Overview
 ### Data sources
 
@@ -42,7 +42,7 @@ _Built-up area_ The Global Human Settlement Layer [GHS-BUILT-S](https://ghsl.jrc
 * The urban-extent, population, and built-area datasets are all based on automated analyses of satellite imagery. They are subject to unavoidable error due to limitations of machine-learning methods in general. The data here should be used only to identify trends and estimate magnitudes of trends. The exact values should not be relied on.
 
 
-## **CTY-6**: Vegetated area within metropolitan boundaries
+## CTY-6: Vegetated area within metropolitan boundaries
 ### Overview
 
 ### Data sources
@@ -57,7 +57,7 @@ _Vegetation_
 ### Calculation
 
 
-## **CTY-7**: Change in average height of urban buildings over time
+## CTY-7: Change in average height of urban buildings over time
 ### Overview
 ### Data sources
 _Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. It is based on We used the detailed 2017 version as stored in Google Earth Engine.
@@ -70,7 +70,7 @@ _Built-up area_ The Global Human Settlement Layer [GHS-BUILT-S](https://ghsl.jrc
 ### Calculation
 ### Limitations
 
-## * CTY-10**: Level of air pollution in cities
+## CTY-10: Level of air pollution in cities
 
 
 
