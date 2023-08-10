@@ -1,11 +1,19 @@
 # SCL city indicators methodology
 
-
-
 ## CTY-1: Urban population density
 
 ## CTY-3: Share of urban area in slums or informal settlements
+### Overview
+### Data sources
+_Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. It is based on We used the detailed 2017 version as stored in Google Earth Engine.
 
+_Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up thresholder percentage of 10percent or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city.
+
+_Informality_
+
+### Calculation
+
+### Limitations
 
 ## CTY-4: Urban GHG emissions per capita
 ### Overview
@@ -16,7 +24,7 @@ _Urban extents_ Methods used to generate the urban extent boundaries are based o
 
 _Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2015 and 2020 data as stored in Google Earth Engine.
 
-_GHG emissions_
+_GHG emissions_ [EDGAR](https://edgar.jrc.ec.europa.eu/), a project of the European Commission, Joint Research Centre, provides annual emissions data as global rasters with 0.1 degree spatial resolution (EU 2021). Emission data are provided for carbon dioxide (disaggregated into short-cycle organic and all sources excluding short-cycle organic), methane, and nitrous oxide. (The short-term organic carbon cycle is the carbon cycle that involves the life cycles of living organisms, as opposed to carbon in fossil fuels and inorganic processes.)
 
 ### Calculation
 ### Limitations
@@ -39,7 +47,7 @@ _Built-up area_ The Global Human Settlement Layer [GHS-BUILT-S](https://ghsl.jrc
 1. For each country for each of the years in question, we clipped the built-area raster to the geometry of the country's urban extents. The country's built-area is the sum of the built-area raster pixel values within the urban-extent geometries.
 1. We calculated population similarly, by summing the population raster pixel values within the urban-extent geometries.
 ### Limitations
-* The urban-extent, population, and built-area datasets are all based on automated analyses of satellite imagery. They are subject to unavoidable error due to limitations of machine-learning methods in general. The data here should be used only to identify trends and estimate magnitudes of trends. The exact values should not be relied on.
+
 
 
 ## CTY-6: Vegetated area within metropolitan boundaries
@@ -72,8 +80,12 @@ _Built-up area_ The Global Human Settlement Layer [GHS-BUILT-S](https://ghsl.jrc
 
 ## CTY-10: Level of air pollution in cities
 
-
+## General limitations
+* The urban-extent, population, and built-area, and emissions datasets are all based on automated analyses of satellite imagery. They are subject to unavoidable error due to limitations of machine-learning methods in general. The data here should be used only to identify trends and estimate magnitudes of trends. The exact values should not be relied on.
 
 ## References
+
+European Union (EU). 2021. European Commission, Joint Research Centre (JRC), EDGAR (Emissions Database for Global Atmospheric Research) Community GHG database, comprising IEA-EDGAR CO2, EDGAR CH4, EDGAR N2O and EDGAR F-gases version 7.0 (2022).
+
 Pesaresi M. and P. Politis. 2023. GHS-BUILT-S R2023A - GHS built-up surface grid, derived from Sentinel2 composite and Landsat, multitemporal (1975-2030) European Commission, Joint Research Centre (JRC)
 PID:[ http://data.europa.eu/89h/9f06f36f-4b11-47ec-abb0-4f8b7b1d72ea](http://data.europa.eu/89h/9f06f36f-4b11-47ec-abb0-4f8b7b1d72ea), doi:[10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA](https://doi.org/10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA)
