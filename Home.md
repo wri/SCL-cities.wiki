@@ -60,6 +60,8 @@ We calculated this indicator as follows:
 | Carbon dioxide (CO<sub>2</sub>) | 1 | definition of GWP |
 | Nitrogen oxides (NO<sub>x</sub>) | -10.34 | global values reported in [IPCC AR5](https://www.ipcc.ch  |
 
+Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-4_GHGemissions.ipynb).
+
 ### Limitations
 * Accuracy is limited by the accuracy and precision of the component datasets.
 * Different GHG species have different lifetimes and energy-absorption behaviors. Using a 100-year GWP to express all emissions in terms of CO<sub>2</sub>e obscures these differences.
@@ -86,6 +88,8 @@ _Built-up area_ The Global Human Settlement Layer [GHS-BUILT-S](https://ghsl.jrc
     1. Store the area and population values for each year with the respective country
 1. For each country, sum the areas and the populations across all urban extents
 1. Find the rate of built-up area expansion as $\frac{A_{2020} - A_{2015}}{A_{2015}}$ and the rate of population growth as $\frac{pop_{2020} - pop_{2015}}{pop_{2015}}$, where $A_{year}$ and $pop_{year}$ are total built-up area and total population in year $year$, respectively
+
+Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-5_builtarea.ipynb).
 
 ### Limitations
 
@@ -139,6 +143,8 @@ We calculated this indicator as follows:
     1. Sum the UHI values for each pixel within the boundary. Store the summed UHI values and the number of pixels, along with the respective country. UHI and pixel-count values for partial pixels are proportional to the area of the portion of the pixel within the boundary.
 1. For each country, sum the the UHI values and pixel counts
 1. For each country, report summed UHI values divided by summed pixel count
+
+Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-11_urbanheatislandindex.ipynb).
 
 ### Limitations
 * Accuracy is limited by the accuracy and precision of the component datasets.
