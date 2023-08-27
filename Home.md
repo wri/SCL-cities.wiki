@@ -9,9 +9,19 @@ _Country boundaries_ The [Large Scale International Boundary](https://developers
 
 _Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up thresholder percentage of 10percent or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city.
 
-_Informality_ Informal areas are those classified as _informal subdivision_ or _atomistic subdivision_ in the Intraurban Land Use dataset (Guzder-Williams et al. 2023). Classification is based on machine-learning analysis of visual characteristics and spatial arrangement of built structures in Sentinel-2 satellite imagery of 4000+ cities worldwide with population exceeding 100,000. Spatial resolution is 5 meters.
+_Informality_ Informal areas are those classified as _informal subdivision_ or _atomistic subdivision_ in the Intraurban Land Use dataset (Guzder-Williams et al. 2023). Classification is based on machine-learning analysis of visual characteristics and spatial arrangement of built structures in Sentinel-2 satellite imagery of 4000+ cities worldwide with population exceeding 100,000. Spatial resolution is 5 meters. Atomistic-subdivision areas are those whose residential development seems to have occurred before formal planning was established. Some of these areas might currently receive formal services. Informal-subdivision areas appear to exist without formal planning or services. Areas known to be informal are sometimes classified as atomistic and sometimes as informal, so we include both as informal here.
 
 ### Calculation
+We calculated this indicator as follows:
+1. Reprocess the urban extents dataset so that urban extents are disaggregated by country. Where an urban extent crosses an international boundary, we replace that urban extent with two subunits that lie completely within their respective countries.
+1. Do the following for each metropolitan area identified in the urban extents dataset:
+11. Create an informality map by reclassifying the intraurban land use map such that the _atomistic subdivision_ and _informal subdivision_ classes are classified as _informal_
+11. Clip the informality map to the boundary of the urban extent
+11. Calculate the area classified as informal within the urban extent, and calculate total area within the urban extent
+1. Sum informal areas and total areas across all urban extents, and store these values with their respective countries
+1. For each country, sum the informal areas and the total areas across urban extents, and report summed informal area divided by summed total area
+
+Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-3_informalarea.ipynb).
 
 ### Limitations
 
