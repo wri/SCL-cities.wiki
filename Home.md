@@ -85,8 +85,7 @@ _Built-up area_ The Global Human Settlement Layer [GHS-BUILT-S](https://ghsl.jrc
     1. Clip the 2015 and 2020 built-up area rasters and the 2015 and 2020 population rasters to the boundary of the urban extent
     1. Store the area and population values for each year with the respective country
 1. For each country, sum the areas and the populations across all urban extents
-1. Find the rate of built-up area expansion as
-$ A_2020 - A_2015 / A_2015 $
+1. Find the rate of built-up area expansion as $\frac{A_2020 - A_2015,A_2015}$
 
 ### Limitations
 
