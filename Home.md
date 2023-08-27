@@ -1,6 +1,29 @@
 # SCL city indicators methodology
 
 ## CTY-1: Urban population density
+### Indicator description
+Number of persons residing per square meter in urban areas
+
+### Data sources
+
+_Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. It is based on We used the detailed 2017 version as stored in Google Earth Engine.
+
+_Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up threshold percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city.
+
+_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2020 data as stored in Google Earth Engine.
+
+### Calculation
+1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
+1. Do the following for each metropolitan area identified in the urban extents dataset:
+    1. Clip the population raster to the boundary of the urban extent.
+    1. Sum the population values and pixel areas for all pixels within the boundary. Store the population and area values with the respective country. Values for partial pixels are proportional to the area of the portion of the pixel within the boundary.
+1. For each country, sum the populations and areas across all urban extents. Report $\frac{pop_{total}{A_{total}}$ for each country.
+
+Spatial subsetting and pixel-level calculations were performed simultaneously with calculation of CTY-5 in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-5_builtarea.ipynb).
+
+### Limitations
+* In order to align with [SDG indicator 11.3.1](https://sdgs.un.org/goals/goal11), this indicator is expressed as a quotient of rates. A positive value of this indicator might indicate growth of both built-up area and population, but it might also indicate shrinkage of both. We do not expect built-up area to shrink over time, but please be aware of the possibility.
+* A positive large quotient can be large because its dividend is large or because its divisor is small. Because of this ambiguity, comparisons of this indicator between different countries should only be made with caution.
 
 ## CTY-3: Share of urban area in slums or informal settlements
 
@@ -10,7 +33,7 @@ Percent of urban land that was informal settlement in 2022
 ### Data sources
 _Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. It is based on We used the detailed 2017 version as stored in Google Earth Engine.
 
-_Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up thresholder percentage of 10percent or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city.
+_Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up threshold percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city.
 
 _Informality_ Informal areas are those classified as _informal subdivision_ or _atomistic subdivision_ in the Intraurban Land Use dataset (Guzder-Williams et al. 2023). Classification is based on machine-learning analysis of visual characteristics and spatial arrangement of built structures in Sentinel-2 satellite imagery of 4000+ cities worldwide with population exceeding 100,000. Spatial resolution is 5 meters. Atomistic-subdivision areas are those whose residential development seems to have occurred before formal planning was established. Some of these areas might currently receive formal services. Informal-subdivision areas appear to exist without formal planning or services. Areas known to be informal are sometimes classified as atomistic and sometimes as informal, so we include both as informal here.
 
@@ -24,7 +47,7 @@ We calculated this indicator as follows:
 1. Sum informal areas and total areas across all urban extents, and store these values with their respective countries
 1. For each country, sum the informal areas and the total areas across urban extents, and report summed informal area divided by summed total area
 
-Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-3_informalarea.ipynb).
+Spatial subsetting and pixel-level calculations were performed simultaneously with calculation of CTY-1 in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-3_informalarea.ipynb).
 
 ### Limitations
 * Accuracy is limited by the accuracy and precision of the component datasets
@@ -38,7 +61,7 @@ Tonnes of greenhouse gas, as CO<sub>2</sub>-equivalent, emitted per capita from 
 ### Data sources
 _Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. It is based on We used the detailed 2017 version as stored in Google Earth Engine.
 
-_Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up thresholder percentage of 10percent or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city.
+_Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up thresholde percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city.
 
 _Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2015 and 2020 data as stored in Google Earth Engine.
 
@@ -69,13 +92,13 @@ Spatial subsetting and pixel-level calculations were performed in Google Earth E
 
 ## CTY-5: Outward expansion of built-up area over time
 ### Indicator description
-Rate of horizontal expansion of built-up areas in urban regions, divided by rate of population growth in urban regions, where rate is over the period 2015-2020
+Rate of horizontal expansion of built-up areas in urban regions, divided by rate of population growth in urban regions, where rate is over the period 2015-2020. Positive values greater than 1 may indicate built-up areal expansion occurring faster than population growth, while positive values smaller than 1 may indicate slower built-up expansion compared to population growth.
 
 ### Data sources
 
 _Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. It is based on We used the detailed 2017 version as stored in Google Earth Engine.
 
-_Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up thresholder percentage of 10percent or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city.
+_Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up threshold percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city.
 
 _Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2015 and 2020 data as stored in Google Earth Engine.
 
@@ -92,36 +115,14 @@ _Built-up area_ The Global Human Settlement Layer [GHS-BUILT-S](https://ghsl.jrc
 Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-5_builtarea.ipynb).
 
 ### Limitations
-
-
+* In order to align with [SDG indicator 11.3.1](https://sdgs.un.org/goals/goal11), this indicator is expressed as a quotient of rates. A positive value of this indicator might indicate growth of both built-up area and population, but it might also indicate shrinkage of both. We do not expect built-up area to shrink over time, but please be aware of the possibility.
+* A positive large quotient can be large because its dividend is large or because its divisor is small. Because of this ambiguity, comparisons of this indicator between different countries should only be made with caution.
 
 ## CTY-6: Vegetated area within metropolitan boundaries
-### Overview
-
-### Data sources
-_Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. It is based on We used the detailed 2017 version as stored in Google Earth Engine.
-
-
-_Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up thresholder percentage of 10percent or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city.
-
-_Vegetation_
-(Add info about NDVI dataset.)
-
-### Calculation
 
 
 ## CTY-7: Change in average height of urban buildings over time
-### Overview
-### Data sources
-_Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. It is based on We used the detailed 2017 version as stored in Google Earth Engine.
 
-_Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up thresholder percentage of 10percent or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city.
-
-_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2015 and 2020 data as stored in Google Earth Engine.
-
-_Built-up area_ The Global Human Settlement Layer [GHS-BUILT-S](https://ghsl.jrc.ec.europa.eu/datasets.php#inline-nav-ghs_buV2023), which describe the area of built-up surfaces at a 10-meter resolution (Pesaresi and Politis 2023). Data are based on anaysis of Sentinel-2 satellite imagery.
-### Calculation
-### Limitations
 
 ## CTY-10: Level of air pollution in cities
 
@@ -131,7 +132,7 @@ Average summer nighttime urban heat index (UHI) within urban areas
 ### Data sources
 _Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. It is based on We used the detailed 2017 version as stored in Google Earth Engine.
 
-_Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up thresholder percentage of 10percent or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city.
+_Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up threshold percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city.
 
 _Urban heat island intensity_ We use the Global Surface Urban Heat Island Intensity dataset calculated by the [Yale Center for Earth Observation](https://yceo.yale.edu/) using the method described in Chakraborty and Lee (2019). Urban heat island intensity (UHI) calculated by this method is the positive temperature difference between built-up land and non-builtup land within urban areas. We use the 2020 version 5 data, which is based on land cover data from the European Space Agency Climate Change Initiative and is provided at a spatial resolution of 300 meters. We use summertime values in order to detect heat extremes. We use nighttime instead of daytime values, because of the importance of nighttime heat to public health (e.g. Siddiqui et al. 2021).
 
