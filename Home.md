@@ -17,7 +17,7 @@ _Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://
 1. Do the following for each metropolitan area identified in the urban extents dataset:
     1. Clip the population raster to the boundary of the urban extent.
     1. Sum the population values and pixel areas for all pixels within the boundary. Store the population and area values with the respective country. Values for partial pixels are proportional to the area of the portion of the pixel within the boundary.
-1. For each country, sum the populations and areas across all urban extents. Report $\frac{pop_{total}{A_{total}}$ for each country.
+1. For each country, sum the populations and areas across all urban extents. Report $\frac{pop_{total}}{A_{total}}$ for each country.
 
 Spatial subsetting and pixel-level calculations were performed simultaneously with calculation of CTY-5 in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-5_builtarea.ipynb).
 
@@ -45,7 +45,7 @@ We calculated this indicator as follows:
     1. Clip the informality map to the boundary of the urban extent
     1. Calculate the area classified as informal within the urban extent, and calculate total area within the urban extent
 1. Sum informal areas and total areas across all urban extents, and store these values with their respective countries
-1. For each country, sum the informal areas and the total areas across urban extents, and report summed informal area divided by summed total area
+1. For each country, sum the informal areas and the total areas across urban extents, and report $\frac{\sum{A_{informal}}}{\sum{A_{total}}}$
 
 Spatial subsetting and pixel-level calculations were performed simultaneously with calculation of CTY-1 in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-3_informalarea.ipynb).
 
