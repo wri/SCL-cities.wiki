@@ -39,14 +39,24 @@ _Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://
 _GHG emissions_ [EDGAR](https://edgar.jrc.ec.europa.eu/), a project of the European Commission, Joint Research Centre, provides annual emissions data as global rasters with 0.1 degree spatial resolution (EU 2021). Emission data are provided for carbon dioxide (disaggregated into short-cycle organic and all sources excluding short-cycle organic), methane, and nitrous oxide. (The short-term organic carbon cycle is the carbon cycle that involves the life cycles of living organisms, as opposed to carbon in fossil fuels and inorganic processes.)
 
 ### Calculation
+We calculated this indicator as follows:
+1. Reprocess the urban extents dataset so that urban extents are disaggregated by country. Where an urban extent crosses an international boundary, we replace that urban extent with two subunits that lie completely within their respective countries.
+1. Do the following for each metropolitan area identified in the urban extents dataset:
+    1. Clip the GHG emissions raster and the population raster to the boundary of the urban extent
+    1. Sum the emissions for each GHG species and store the value with the respective country
+    1. Sum the population and store the value with the respective country
+1. For each country, sum the emissions of each GHG species, and convert to CO<sub2</sub>-equivalent (CO<sub>2</sub>e) using the 100-year global warming potential (GWP<sub>100</sub>) according to the table below
+1. For each country, report total CO<sub>2</sub>e divided by total population
 
-| GHG species |  GWP (100-year)| GWP source |
+| GHG species |  GWP<sub>100</sub> | GWP source |
 |------|------------|----------------|
 | Methane (CH<sub>4</sub>) | 28 | [IPCC AR5](https://www.ipcc.ch/site/assets/uploads/2018/02/WG1AR5_Chapter08_FINAL.pdf)  Table 8.A.1 |
 | Carbon dioxide (CO<sub>2</sub>) | 1 | definition of GWP |
 | Nitrogen oxides (NO<sub>x</sub>) | -10.34 | global values reported in [IPCC AR5](https://www.ipcc.ch  |
 
 ### Limitations
+* Accuracy is limited by the accuracy and precision of the component datasets.
+* Different GHG species have different lifetimes and energy-absorption behaviors. Using a 100-year GWP to express all emissions in terms of CO<sub>2</sub>e obscures these differences.
 
 
 ## CTY-5: Outward expansion of built-up area over time
