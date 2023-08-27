@@ -17,7 +17,7 @@ _Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://
 1. Do the following for each metropolitan area identified in the urban extents dataset:
     1. Clip the population raster to the boundary of the urban extent.
     1. Sum the population values and pixel areas for all pixels within the boundary. Store the population and area values with the respective country. Values for partial pixels are proportional to the area of the portion of the pixel within the boundary.
-1. For each country, sum the populations and areas across all urban extents. Report $\frac{pop_{total}}{A_{total}}$ for each country.
+1. For each country, sum the populations and areas across all urban extents. Report $\frac{\sum_{ui}{pop_{total}}}{\sum_{ui}{A_{total}}}$ where sums are over each urban extent $ui$ within the country.
 
 Spatial subsetting and pixel-level calculations were performed simultaneously with calculation of CTY-5 in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-5_builtarea.ipynb).
 
@@ -45,7 +45,7 @@ We calculated this indicator as follows:
     1. Clip the informality map to the boundary of the urban extent
     1. Calculate the area classified as informal within the urban extent, and calculate total area within the urban extent
 1. Sum informal areas and total areas across all urban extents, and store these values with their respective countries
-1. For each country, sum the informal areas and the total areas across urban extents, and report $\frac{\sum{A_{informal}}}{\sum{A_{total}}}$
+1. For each country, sum the informal areas and the total areas across urban extents, and report $\frac{\sum_{ui}{A_{informal}}}{\sum_{ui}{A_{total}}}$ where sums are over each urban extent $ui$ within the country
 
 Spatial subsetting and pixel-level calculations were performed simultaneously with calculation of CTY-1 in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-3_informalarea.ipynb).
 
@@ -75,7 +75,7 @@ We calculated this indicator as follows:
     1. Sum the emissions for each GHG species and store the value with the respective country
     1. Sum the population and store the value with the respective country
 1. For each country, sum the emissions of each GHG species, and convert to CO<sub2</sub>-equivalent (CO<sub>2</sub>e) using the 100-year global warming potential (GWP<sub>100</sub>) according to the table below
-1. For each country, report total CO<sub>2</sub>e divided by total population
+1. For each country, report $\frac{\sum_{ui}{CO_2e}}{\sum_{ui}{pop}}$ where sums are over each urban extent $ui$ within the country
 
 | GHG species |  GWP<sub>100</sub> | GWP source |
 |------|------------|----------------|
@@ -110,7 +110,7 @@ _Built-up area_ The Global Human Settlement Layer [GHS-BUILT-S](https://ghsl.jrc
     1. Clip the 2015 and 2020 built-up area rasters and the 2015 and 2020 population rasters to the boundary of the urban extent
     1. Store the area and population values for each year with the respective country
 1. For each country, sum the areas and the populations across all urban extents
-1. Find the rate of built-up area expansion as $\frac{A_{2020} - A_{2015}}{A_{2015}}$ and the rate of population growth as $\frac{pop_{2020} - pop_{2015}}{pop_{2015}}$, where $A_{year}$ and $pop_{year}$ are total built-up area and total population in year $year$, respectively
+1. Find the rate of built-up area expansion as $\frac{\sum_{ui}{A_{2020}} - \sum_{ui}{A_{2015}}}{\sum_{ui}{A_{2015}}}$ and the rate of population growth as $\frac{\sum_{ui}{pop_{2020}} - \sum_{ui}{pop_{2015}}}{\sum_{ui}{pop_{2015}}}$, where $A_{year}$ and $pop_{year}$ are total built-up area and total population in year $year$, respectively and sums are over each urban extent $ui$ within the country
 
 Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-5_builtarea.ipynb).
 
