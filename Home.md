@@ -15,9 +15,9 @@ _Informality_ Informal areas are those classified as _informal subdivision_ or _
 We calculated this indicator as follows:
 1. Reprocess the urban extents dataset so that urban extents are disaggregated by country. Where an urban extent crosses an international boundary, we replace that urban extent with two subunits that lie completely within their respective countries.
 1. Do the following for each metropolitan area identified in the urban extents dataset:
-11. Create an informality map by reclassifying the intraurban land use map such that the _atomistic subdivision_ and _informal subdivision_ classes are classified as _informal_
-11. Clip the informality map to the boundary of the urban extent
-11. Calculate the area classified as informal within the urban extent, and calculate total area within the urban extent
+1. Create an informality map by reclassifying the intraurban land use map such that the _atomistic subdivision_ and _informal subdivision_ classes are classified as _informal_
+> 1. Clip the informality map to the boundary of the urban extent
+> 1. Calculate the area classified as informal within the urban extent, and calculate total area within the urban extent
 1. Sum informal areas and total areas across all urban extents, and store these values with their respective countries
 1. For each country, sum the informal areas and the total areas across urban extents, and report summed informal area divided by summed total area
 
