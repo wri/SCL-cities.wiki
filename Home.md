@@ -143,7 +143,7 @@ We calculated this indicator as follows:
     1. Clip the UHI raster to the boundary of the urban extent.
     1. Sum the UHI values for each pixel within the boundary. Store the summed UHI values and the number of pixels, along with the respective country. UHI and pixel-count values for partial pixels are proportional to the area of the portion of the pixel within the boundary.
 1. For each country, sum the the UHI values and pixel counts
-1. For each country, report summed UHI values divided by summed pixel count
+1. For each country, report $\frac{\sum_{ui}{UHI}}{\sum_{ui}{pixelcount}}$ where sums are over each urban extent $ui$ within the country
 
 Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-11_urbanheatislandindex.ipynb).
 
