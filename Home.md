@@ -24,6 +24,8 @@ We calculated this indicator as follows:
 Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-3_informalarea.ipynb).
 
 ### Limitations
+* Accuracy is limited by the accuracy and precision of the component datasets
+* Even some areas classified by the Intraurban Land Use dataset as _atomistic subdivision_ might receive formal services
 
 ## CTY-4: Urban GHG emissions per capita
 ### Overview
@@ -37,6 +39,14 @@ _Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://
 _GHG emissions_ [EDGAR](https://edgar.jrc.ec.europa.eu/), a project of the European Commission, Joint Research Centre, provides annual emissions data as global rasters with 0.1 degree spatial resolution (EU 2021). Emission data are provided for carbon dioxide (disaggregated into short-cycle organic and all sources excluding short-cycle organic), methane, and nitrous oxide. (The short-term organic carbon cycle is the carbon cycle that involves the life cycles of living organisms, as opposed to carbon in fossil fuels and inorganic processes.)
 
 ### Calculation
+
+| GHG species |  GWP (100-year)| GWP source |
+|------|------------|------------|------------|----------------|
+
+| Methane (CH<sub>4</sub>) | 28 | [IPCC AR5](https://www.ipcc.ch/site/assets/uploads/2018/02/WG1AR5_Chapter08_FINAL.pdf)  Table 8.A.1 |
+| Carbon dioxide (CO<sub>2</sub>) | 1 | definition of GWP |
+| Nitrogen oxides (NO<sub>x</sub>) | -10.34 | global values reported in [IPCC AR5](https://www.ipcc.ch 
+
 ### Limitations
 
 
