@@ -158,13 +158,13 @@ Spatial subsetting and pixel-level calculations were performed in Google Earth E
 
 ## References
 
-Chakraborty, T. and  X. Lee. 2019. "A simplified urban-extent algorithm to characterize surface urban heat islands on a global scale and examine vegetation control on their spatiotemporal variability." _International Journal of Applied Earth Observation and Geoinformation_ 74: 269-280. https://doi.org/10.1016/j.jag.2018.09.015.
+Chakraborty, T. and  X. Lee. 2019. "A simplified urban-extent algorithm to characterize surface urban heat islands on a global scale and examine vegetation control on their spatiotemporal variability." _International Journal of Applied Earth Observation and Geoinformation_ 74: 269-280. [https://doi.org/10.1016/j.jag.2018.09.015](https://doi.org/10.1016/j.jag.2018.09.015).
 
 European Union (EU). 2021. European Commission, Joint Research Centre (JRC), EDGAR (Emissions Database for Global Atmospheric Research) Community GHG database, comprising IEA-EDGAR CO2, EDGAR CH4, EDGAR N2O and EDGAR F-gases version 7.0 (2022).
 
-Guzder-Williams B., E. Mackres, S. Angel, A.M. Blei, and P. Lamson-Hall. 2023. "Intra-urban land use maps for a global sample of cities from Sentinel-2 satellite imagery and computer vision." _Computers, Environment and Urban Systems_ 100: 101917. https://doi.org/10.1016/j.compenvurbsys.2022.101917.
+Guzder-Williams B., E. Mackres, S. Angel, A.M. Blei, and P. Lamson-Hall. 2023. "Intra-urban land use maps for a global sample of cities from Sentinel-2 satellite imagery and computer vision." _Computers, Environment and Urban Systems_ 100: 101917. [https://doi.org/10.1016/j.compenvurbsys.2022.101917](https://doi.org/10.1016/j.compenvurbsys.2022.101917).
 
 Pesaresi M. and P. Politis. 2023. GHS-BUILT-S R2023A - GHS built-up surface grid, derived from Sentinel2 composite and Landsat, multitemporal (1975-2030) European Commission, Joint Research Centre (JRC)
 PID:[ http://data.europa.eu/89h/9f06f36f-4b11-47ec-abb0-4f8b7b1d72ea](http://data.europa.eu/89h/9f06f36f-4b11-47ec-abb0-4f8b7b1d72ea), doi:[10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA](https://doi.org/10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA)
 
-Siddiqui A., G. Kushwaha, B. Nikam, S.K. Srivastav, A. Shelar, and P. Kumar. 2021. "Analysing the day/night seasonal and annual changes and trends in land surface temperature and surface urban heat island intensity (SUHII) for Indian cities." _Sustainable Cities and Society_ 75: 103374. https://doi.org/10.1016/j.scs.2021.103374.
+Siddiqui A., G. Kushwaha, B. Nikam, S.K. Srivastav, A. Shelar, and P. Kumar. 2021. "Analysing the day/night seasonal and annual changes and trends in land surface temperature and surface urban heat island intensity (SUHII) for Indian cities." _Sustainable Cities and Society_ 75: 103374. [https://doi.org/10.1016/j.scs.2021.103374](https://doi.org/10.1016/j.scs.2021.103374).
