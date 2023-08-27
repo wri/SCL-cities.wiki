@@ -81,7 +81,7 @@ We calculated this indicator as follows:
 |------|------------|----------------|
 | Methane (CH<sub>4</sub>) | 28 | [IPCC AR5](https://www.ipcc.ch/site/assets/uploads/2018/02/WG1AR5_Chapter08_FINAL.pdf)  Table 8.A.1 |
 | Carbon dioxide (CO<sub>2</sub>) | 1 | definition of GWP |
-| Nitrogen oxides (NO<sub>x</sub>) | -10.34 | global values reported in [IPCC AR5](https://www.ipcc.ch  |
+| Nitrous oxide (N<sub>2</sub>O) | 273 | global values reported in [IPCC AR5](https://www.ipcc.ch)  |
 
 Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-4_GHGemissions.ipynb).
 
