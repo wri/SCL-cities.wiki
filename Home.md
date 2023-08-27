@@ -42,11 +42,8 @@ _GHG emissions_ [EDGAR](https://edgar.jrc.ec.europa.eu/), a project of the Europ
 
 | GHG species |  GWP (100-year)| GWP source |
 |------|------------|----------------|
-
 | Methane (CH<sub>4</sub>) | 28 | [IPCC AR5](https://www.ipcc.ch/site/assets/uploads/2018/02/WG1AR5_Chapter08_FINAL.pdf)  Table 8.A.1 |
-
 | Carbon dioxide (CO<sub>2</sub>) | 1 | definition of GWP |
-
 | Nitrogen oxides (NO<sub>x</sub>) | -10.34 | global values reported in [IPCC AR5](https://www.ipcc.ch  |
 
 ### Limitations
