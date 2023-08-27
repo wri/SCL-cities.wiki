@@ -3,7 +3,10 @@
 ## CTY-1: Urban population density
 
 ## CTY-3: Share of urban area in slums or informal settlements
-### Overview
+
+### Indicator description
+Percent of urban land that was informal settlement in 2022
+
 ### Data sources
 _Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. It is based on We used the detailed 2017 version as stored in Google Earth Engine.
 
@@ -13,7 +16,7 @@ _Informality_ Informal areas are those classified as _informal subdivision_ or _
 
 ### Calculation
 We calculated this indicator as follows:
-1. Reprocess the urban extents dataset so that urban extents are disaggregated by country. Where an urban extent crosses an international boundary, we replace that urban extent with two subunits that lie completely within their respective countries.
+1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
 1. Do the following for each metropolitan area identified in the urban extents dataset:
 1. Create an informality map by reclassifying the intraurban land use map such that the _atomistic subdivision_ and _informal subdivision_ classes are classified as _informal_
     1. Clip the informality map to the boundary of the urban extent
@@ -28,7 +31,10 @@ Spatial subsetting and pixel-level calculations were performed in Google Earth E
 * Even some areas classified by the Intraurban Land Use dataset as _atomistic subdivision_ might receive formal services
 
 ## CTY-4: Urban GHG emissions per capita
-### Overview
+
+### Indicator description
+Tonnes of greenhouse gas, as CO<sub>2</sub>-equivalent, emitted per capita from urban areas in 2020
+
 ### Data sources
 _Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. It is based on We used the detailed 2017 version as stored in Google Earth Engine.
 
@@ -40,7 +46,7 @@ _GHG emissions_ [EDGAR](https://edgar.jrc.ec.europa.eu/), a project of the Europ
 
 ### Calculation
 We calculated this indicator as follows:
-1. Reprocess the urban extents dataset so that urban extents are disaggregated by country. Where an urban extent crosses an international boundary, we replace that urban extent with two subunits that lie completely within their respective countries.
+1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
 1. Do the following for each metropolitan area identified in the urban extents dataset:
     1. Clip the GHG emissions raster and the population raster to the boundary of the urban extent
     1. Sum the emissions for each GHG species and store the value with the respective country
@@ -60,7 +66,9 @@ We calculated this indicator as follows:
 
 
 ## CTY-5: Outward expansion of built-up area over time
-### Overview
+### Indicator description
+Rate of horizontal expansion of built-up areas in urban regions, divided by rate of population growth in urban regions, where rate is over the period 2015-2020
+
 ### Data sources
 
 _Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. It is based on We used the detailed 2017 version as stored in Google Earth Engine.
@@ -73,8 +81,12 @@ _Built-up area_ The Global Human Settlement Layer [GHS-BUILT-S](https://ghsl.jrc
 
 ### Calculation
 1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
-1. For each country for each of the years in question, we clipped the built-area raster to the geometry of the country's urban extents. The country's built-area is the sum of the built-area raster pixel values within the urban-extent geometries.
-1. We calculated population similarly, by summing the population raster pixel values within the urban-extent geometries.
+1. Do the following for each metropolitan area identified in the urban extents dataset:
+    1. Clip the 2015 and 2020 built-up area rasters and the 2015 and 2020 population rasters to the boundary of the urban extent
+    1. Store the area and population values for each year with the respective country
+1. For each country, sum the areas and the populations across all urban extents
+1. Find the rate of built-up area expansion as $ A_2020 - A_2015 / A_2015 $
+
 ### Limitations
 
 
