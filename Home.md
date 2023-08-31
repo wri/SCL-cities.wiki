@@ -126,6 +126,23 @@ Spatial subsetting and pixel-level calculations were performed in Google Earth E
 
 ## CTY-10: Level of air pollution in cities
 
+_Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. It is based on We used the detailed 2017 version as stored in Google Earth Engine.
+
+_Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up threshold percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city.
+
+_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2015 and 2020 data as stored in Google Earth Engine.
+
+_Air pollutant concentrations_ [ECMWF Atmospheric Composition Reanalysis 4 (CAMS EAC4)](https://ads.atmosphere.copernicus.eu/cdsapp#!/dataset/cams-global-reanalysis-eac4?tab=overview) provides model- and satellite-based estimates of gas concentrations and a number of meteorological variables as a gridded dataset with global coverage at 0.75 degrees (approx. 80 km) spatial resolution. Data are available at a 3-hour temporal resolution and are regularly updated. We obtained data for NO<sub>2</sub>, SO<sub>2</sub>, CO, O<sub>3</sub>, PM<sub>10</sub>, and PM<sub>2.5</sub>.
+
+### Calculation
+
+_Pollutant concentrations_ CAMS EAC4 reports concentrations for PM<sub>10</sub> and PM<sub>2.5</sub> in kg-m<sup>-3</sup>, but for NO<sub>2</sub>, SO<sub>2</sub>, CO, O<sub>3</sub> it reports mass mixing ratios (MMR) in kg-kg<sup>-1</sup>. To convert MMR to concentrations, we used this formula:
+
+$conc = mmr \frac{P}{RT}$
+
+where $conc$ is concentration in kg-m<sup>-3</sup>, $mmr$ is mass mixing ratio in kg-kg<sup>-1</sup>, $P$ is pressure in Pascals, $T$ is temperature in Kelvins, and $R$ is the gas constant 287.058 J-kg<sup>-1</sup>K<sup>-1</sup> for air.
+
+
 ## CTY-11: Urban heat in cities
 ### Indicator description
 Average summer nighttime urban heat index (UHI) within urban areas
