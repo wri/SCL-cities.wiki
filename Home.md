@@ -127,7 +127,7 @@ Spatial subsetting and pixel-level calculations were performed in Google Earth E
 ## CTY-10: Level of air pollution in cities
 
 ### Indicator description
-Number of days exceeding WHO standards for six major outdoor pollutants, averaged over residents of the country's urban areas
+Number of days on which concentrations in urban areas of any of six major outdoor pollutants exceeded WHO outdoor air quality guidelines
 
 ### Data
 
