@@ -153,7 +153,9 @@ We multiplied concentrations in kg-m<sup>-3</sup> by 10<sup>9</sup> to convert t
 
 #### Exceedance days
 
-For all pollutants except O<sub>3</sub>, we used resampled the three-hourly concentration data to obtain daily averages. We compared daily averages to the WHO standards below and stored the number of threshold-exceednce days for 2020. The standard for O<sub>3</sub> is expressed in terms of an 8-hour window, so we first resampled the three-hourly ozone concentration data to the eight-hour windows 0:00-8:00, 8:00-16:00, and 16:00-0:00. We then found the maximum concentration among the three windows to obtain a peak daily concentration--which we then compared to the WHO standard. The number of exceedance days is the number of days in 2020 during which the daily concentration (or peak eight-hour concentration for O<sub>3</sub> was greater than or equal to the [World Health Organization's 2021 standard](https://www.who.int/publications/i/item/9789240034228) for each pollutant.
+For all pollutants except O<sub>3</sub>, we used resampled the three-hourly concentration data to obtain daily averages. We compared daily averages to the WHO standards below and stored the number of threshold-exceedance days for 2020. The standard for O<sub>3</sub> is expressed in terms of an 8-hour window, so we first resampled the three-hourly ozone concentration data to the eight-hour windows 0:00-8:00, 8:00-16:00, and 16:00-0:00. We then found the maximum concentration among the three windows to obtain a peak daily concentration--which we then compared to the WHO standard. The number of exceedance days is the number of days in 2020 during which the daily concentration (or peak eight-hour concentration for O<sub>3</sub> was greater than or equal to the [World Health Organization's 2021 standard](https://www.who.int/publications/i/item/9789240034228) for each pollutant.
+
+The indicator is based on exceedance days for _any_ of the six pollutants.
 
 | Pollutant species | WHO threshold |
 |-------------|-------------|
