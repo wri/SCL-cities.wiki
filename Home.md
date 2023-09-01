@@ -157,6 +157,8 @@ For all pollutants except O<sub>3</sub>, we used resampled the three-hourly conc
 
 The indicator is based on exceedance days for _any_ of the six pollutants.
 
+(Python code for concentration and exceedance-day calculations is available at [https://github.com/wri/SCL-cities/blob/main/generate_exceedance-days-raster.ipynb](https://github.com/wri/SCL-cities/blob/main/generate_exceedance-days-raster.ipynb).)
+
 | Pollutant species | WHO threshold |
 |-------------|-------------|
 | Nitrogen dioxide (NO<sub>2</sub>) | 25 µg/m<sup>3</sup> 24-hour average |
