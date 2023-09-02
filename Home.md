@@ -175,22 +175,21 @@ The indicator is based on exceedance days for _any_ of the six pollutants.
 
 ## CTY-11: Urban heat in cities
 ### Indicator description
-Average summer nighttime urban heat index (UHI) within urban areas
+Population-averaged summer daytime and nighttime urban heat island index (UHI) within urban areas
 ### Data sources
 _Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. It is based on We used the detailed 2017 version as stored in Google Earth Engine.
 
 _Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up threshold percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city.
 
-_Urban heat island intensity_ We use the Global Surface Urban Heat Island Intensity dataset calculated by the [Yale Center for Earth Observation](https://yceo.yale.edu/) using the method described in Chakraborty and Lee (2019). Urban heat island intensity (UHI) calculated by this method is the positive temperature difference between built-up land and non-builtup land within urban areas. We use the 2020 version 5 data, which is based on land cover data from the European Space Agency Climate Change Initiative and is provided at a spatial resolution of 300 meters. We use summertime values in order to detect heat extremes. We use nighttime instead of daytime values, because of the importance of nighttime heat to public health (e.g. Siddiqui et al. 2021).
+_Urban heat island intensity_ We use the Global Surface Urban Heat Island Intensity dataset calculated by the [Yale Center for Earth Observation](https://yceo.yale.edu/) using the method described in Chakraborty and Lee (2019). Urban heat island intensity (UHI) calculated by this method is the positive temperature difference between built-up land and non-builtup land within urban areas. We use the 2020 version 5 data, which is based on land cover data from the European Space Agency Climate Change Initiative and is provided at a spatial resolution of 300 meters. We use summertime values in order to detect heat extremes. We provide nighttime values, because of the importance of nighttime heat to public health (e.g. Siddiqui et al. 2021).
 
 ### Calculation
 We calculated this indicator as follows:
 1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
 1. Do the following for each metropolitan area identified in the urban extents dataset:
     1. Clip the UHI raster to the boundary of the urban extent.
-    1. Sum the UHI values for each pixel within the boundary. Store the summed UHI values and the number of pixels, along with the respective country. UHI and pixel-count values for partial pixels are proportional to the area of the portion of the pixel within the boundary.
-1. For each country, sum the the UHI values and pixel counts
-1. For each country, report $\frac{\sum_{ui}{UHI}}{\sum_{ui}{pixelcount}}$ where sums are over each urban extent $ui$ within the country
+    1. For each population pixel within the boundary, sum the product of per-pixel population and UHI for that pixel. Also sum per-pixel population within the boundary. Population values for partial pixels are proportional to the area of the portion of the pixel within the boundary.
+1. For each country, sum the the values of the UHI-population product, and also the population values. Report $\frac{\sum_{ui}{UHI x pop}}{\sum_{ui}{pop}}$ where sums are over each urban extent $ui$ within the country
 
 Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-11_urbanheatislandindex.ipynb).
 
