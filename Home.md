@@ -199,7 +199,8 @@ Spatial subsetting and pixel-level calculations were performed in Google Earth E
 
 ## CTY-11: Urban heat in cities
 ### Indicator description
-Population-averaged summer daytime and nighttime urban heat island index (UHI) within urban areas
+Population-averaged summer daytime and nighttime urban heat island index (UHI) within urban areas. The units of UHI are degrees Celsius. UHI can be interpreted as a temperature difference between built-up areas and non-builtup areas, with positive values corresponding to a more extreme urban heat island effect.
+
 ### Data sources
 _Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. It is based on We used the detailed 2017 version as stored in Google Earth Engine.
 
