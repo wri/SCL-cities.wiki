@@ -1,5 +1,3 @@
-a \cdot b
-
 # SCL city indicators methodology
 
 ## CTY-1: Urban population density
@@ -7,6 +5,9 @@ a \cdot b
 Number of persons residing per square meter in urban areas
 
 ### Data sources
+
+a \cdot b
+
 
 _Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. It is based on We used the detailed 2017 version as stored in Google Earth Engine.
 
