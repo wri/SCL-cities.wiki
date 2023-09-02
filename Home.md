@@ -1,3 +1,5 @@
+a \cdot b
+
 # SCL city indicators methodology
 
 ## CTY-1: Urban population density
