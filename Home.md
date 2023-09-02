@@ -110,7 +110,7 @@ _Built-up area_ The Global Human Settlement Layer [GHS-BUILT-S](https://ghsl.jrc
     1. Clip the 2015 and 2020 built-up area rasters and the 2015 and 2020 population rasters to the boundary of the urban extent
     1. Store the area and population values for each year with the respective country
 1. For each country, sum the areas and the populations across all urban extents
-1. Find the rate of built-up area expansion as $\frac{\sum_{ui}{A_{2020}} - \sum_{ui}{A_{2015}}}{\sum_{ui}{A_{2015}}}$ and the rate of population growth as $\frac{\sum_{ui}{pop_{2020}} - \sum_{ui}{pop_{2015}}}{\sum_{ui}{pop_{2015}}}$, where $A_{year}$ and $pop_{year}$ are total built-up area and total population in year $year$, respectively and sums are over each urban extent $ui$ within the country
+1. Find the rate of built-up area expansion as $\frac{\sum_{ui}{A_{2020}} - \sum_{ui}{A_{2015}}}{\sum_{ui}{A_{2015}}}$ and the rate of population growth as $\frac{\sum_{ui}{pop_{2020}} - \sum_{ui}{pop_{2015}}}{\sum_{ui}{pop_{2015}}}$, where $A_{year}$ and $pop_{year}$ are total built-up area and total population in year $year$, respectively and sums are over each urban extent $ui$ within the country.
 
 Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-5_builtarea.ipynb).
 
@@ -120,14 +120,31 @@ Spatial subsetting and pixel-level calculations were performed in Google Earth E
 
 ## CTY-6: Vegetated area within metropolitan boundaries
 
+### Indicator description
+Portion of a country's urban areas that are vegetated
 
-## CTY-7: Change in average height of urban buildings over time
+### Data sources
+
+_Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. It is based on We used the detailed 2017 version as stored in Google Earth Engine.
+
+_Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up threshold percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city.
+
+_Vegetation_ We calculated NDVI from the [Sentinel-2](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2) data from 2020 as stored in Google Earth Engine. The normalized difference vegetation index (NDVI) measures the degree to which the color spectrum of reflected sunlight resembles the color spectrum reflected by green plants. For Sentinel-2 data, it is calculated as $NDVI=\frac{B8-B4}{B8+B4}$, where the B4 channel detects light with wavelength 665 nm (red) and B8 detects light at 842 nm (near-infrared). NDVI can take values from $-1$ to $1$, but NDVI of 0.4 or greater is commonly interpreted to be moderately to densely vegetated. Because NDVI for a single location varies with season and cloud cover, we used each pixel's highest NDVI value for 2020. The Sentinel-2 B4 and B8 channels have spatial resolution of 10m.
+
+### Calculation
+1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
+1. We calculate each pixel's 2020 NDVI as that pixel's maximum NDVI in 2020.
+1. Do the following for each metropolitan area identified in the urban extents dataset:
+    1. Clip the NDVI raster to the boundary of the urban extent
+    1. Store the area for which NDVI ≥ 0.4, and also the total area within the boundary
+1. For each country, sum the vegetated areas and the total areas across all urban extents
+1. Report $\frac{\sum_{ua}{UA}}{\sum_{ua}{A}}$ where $UA$ is each urban area $ua$'s vegetated area (NDVI ≥ 0.4), and $A$ is each urban area's total area.
 
 
 ## CTY-10: Level of air pollution in cities
 
 ### Indicator description
-Number of days on which concentrations in urban areas of any of six major outdoor pollutants exceeded WHO outdoor air quality guidelines
+Population-averaged number of days on which concentrations in urban areas of any of six major outdoor pollutants exceeded WHO outdoor air quality guidelines
 
 ### Data
 
@@ -168,8 +185,15 @@ The indicator is based on exceedance days for _any_ of the six pollutants.
 | Fine particulate matter (PM<sub>2.5</sub>) | 15 µg/m<sup>3</sup> 24-hour average |
 | Coarse particulate matter (PM<sub>10</sub>) | 45 µg/m<sup>3</sup> 24-hour average |
 
+#### Indicator calculation
+We calculated this indicator as follows:
+1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
+1. Do the following for each metropolitan area identified in the urban extents dataset:
+    1. Clip the population raster to the boundary of the urban extent.
+    1. For each population pixel within the boundary, sum the product of per-pixel population and the number of exceedance days for that pixel. Also sum per-pixel population within the boundary. Population values for partial pixels are proportional to the area of the portion of the pixel within the boundary.
+1. For each country, sum the the values of the exceedance-day population product, and also the population values. Report $\frac{\sum_{ui}{ED \cdot pop}}{\sum_{ui}{pop}}$ $ED$ is the number of exceedance days and sums are over each urban extent $ui$ within the country
 
-(This section not finished!)
+Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-11_urbanheatislandindex.ipynb).
 
 
 
