@@ -189,7 +189,7 @@ We calculated this indicator as follows:
 1. Do the following for each metropolitan area identified in the urban extents dataset:
     1. Clip the UHI raster to the boundary of the urban extent.
     1. For each population pixel within the boundary, sum the product of per-pixel population and UHI for that pixel. Also sum per-pixel population within the boundary. Population values for partial pixels are proportional to the area of the portion of the pixel within the boundary.
-1. For each country, sum the the values of the UHI-population product, and also the population values. Report $\frac{\sum_{ui}{UHI x pop}}{\sum_{ui}{pop}}$ where sums are over each urban extent $ui$ within the country
+1. For each country, sum the the values of the UHI-population product, and also the population values. Report $\frac{\sum_{ui}{UHI \cdot pop}}{\sum_{ui}{pop}}$ where sums are over each urban extent $ui$ within the country
 
 Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-11_urbanheatislandindex.ipynb).
 
