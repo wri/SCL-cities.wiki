@@ -83,7 +83,7 @@ We calculated this indicator as follows:
 | Carbon dioxide (CO<sub>2</sub>) | 1 | definition of GWP |
 | Nitrous oxide (N<sub>2</sub>O) | 273 | global values reported in [IPCC AR5](https://www.ipcc.ch)  |
 
-Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-4_GHGemissions.ipynb).
+Further methodological context is provided in Mackres et al. (2023). Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-4_GHGemissions.ipynb).
 
 ### Limitations
 * Accuracy is limited by the accuracy and precision of the component datasets.
@@ -193,7 +193,7 @@ We calculated this indicator as follows:
     1. For each population pixel within the boundary, sum the product of per-pixel population and the number of exceedance days for that pixel. Also sum per-pixel population within the boundary. Population values for partial pixels are proportional to the area of the portion of the pixel within the boundary.
 1. For each country, sum the the values of the exceedance-day population product, and also the population values. Report $\frac{\sum_{ui}{ED \cdot pop}}{\sum_{ui}{pop}}$ $ED$ is the number of exceedance days and sums are over each urban extent $ui$ within the country
 
-Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-11_urbanheatislandindex.ipynb).
+Further methodological context is provided in Mackres et al. (2023). Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-11_urbanheatislandindex.ipynb).
 
 
 
@@ -234,6 +234,8 @@ Chakraborty, T. and  X. Lee. 2019. "A simplified urban-extent algorithm to chara
 European Union (EU). 2021. European Commission, Joint Research Centre (JRC), EDGAR (Emissions Database for Global Atmospheric Research) Community GHG database, comprising IEA-EDGAR CO2, EDGAR CH4, EDGAR N2O and EDGAR F-gases version 7.0 (2022).
 
 Guzder-Williams B., E. Mackres, S. Angel, A.M. Blei, and P. Lamson-Hall. 2023. "Intra-urban land use maps for a global sample of cities from Sentinel-2 satellite imagery and computer vision." _Computers, Environment and Urban Systems_ 100: 101917. [https://doi.org/10.1016/j.compenvurbsys.2022.101917](https://doi.org/10.1016/j.compenvurbsys.2022.101917).
+
+Mackres, E., S. Shabou, and T. Wong. 2023. “Calculating indicators from global geospatial data sets for benchmarking and tracking change in the urban environment.” Technical Note. Washington, DC: World Resources Institute. [https://doi.org/10.46830/writn.22.00123](https://doi.org/10.46830/writn.22.00123).
 
 Pesaresi M. and P. Politis. 2023. GHS-BUILT-S R2023A - GHS built-up surface grid, derived from Sentinel2 composite and Landsat, multitemporal (1975-2030) European Commission, Joint Research Centre (JRC)
 PID:[ http://data.europa.eu/89h/9f06f36f-4b11-47ec-abb0-4f8b7b1d72ea](http://data.europa.eu/89h/9f06f36f-4b11-47ec-abb0-4f8b7b1d72ea), doi:[10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA](https://doi.org/10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA)
