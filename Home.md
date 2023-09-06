@@ -140,6 +140,9 @@ _Vegetation_ We calculated NDVI from the [Sentinel-2](https://developers.google.
 1. For each country, sum the vegetated areas and the total areas across all urban extents
 1. Report $\frac{\sum_{ua}{UA}}{\sum_{ua}{A}}$ where $UA$ is each urban area $ua$'s vegetated area (NDVI ≥ 0.4), and $A$ is each urban area's total area.
 
+Further methodological context is provided in Mackres et al. (2023).
+
+
 
 ## CTY-10: Level of air pollution in cities
 
