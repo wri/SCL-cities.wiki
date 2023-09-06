@@ -138,7 +138,7 @@ _Vegetation_ We calculated NDVI from the [Sentinel-2](https://developers.google.
     1. Clip the NDVI raster to the boundary of the urban extent
     1. Store the area for which NDVI ≥ 0.4, and also the total area within the boundary
 1. For each country, sum the vegetated areas and the total areas across all urban extents
-1. Report $\frac{\sum_{ua}{UA}}{\sum_{ua}{A}}$ where $UA$ is each urban area $ua$'s vegetated area (NDVI ≥ 0.4), and $A$ is each urban area's total area.
+1. Report $\frac{\sum_{ua}{V_{ua}}}{\sum_{ua}{A_{ua}}}$ where $V_{ua}$ is each urban area $ua$'s vegetated area (NDVI ≥ 0.4), and $A_{ua}$ is each urban area's total area.
 
 Further methodological context is provided in Mackres et al. (2023).
 
