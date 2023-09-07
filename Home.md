@@ -81,7 +81,7 @@ We calculated this indicator as follows:
 |------|------------|----------------|
 | Methane (CH<sub>4</sub>) | 28 | [IPCC AR5](https://www.ipcc.ch/site/assets/uploads/2018/02/WG1AR5_Chapter08_FINAL.pdf)  Table 8.A.1 |
 | Carbon dioxide (CO<sub>2</sub>) | 1 | definition of GWP |
-| Nitrous oxide (N<sub>2</sub>O) | 273 | global values reported in [IPCC AR5](https://www.ipcc.ch)  |
+| Nitrous oxide (N<sub>2</sub>O) | 273 | [IPCC AR5](https://www.ipcc.ch)  |
 
 Further methodological context is provided in Mackres et al. (2023). Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-4_GHGemissions.ipynb).
 
@@ -183,7 +183,7 @@ The indicator is based on exceedance days for _any_ of the six pollutants.
 |-------------|-------------|
 | Nitrogen dioxide (NO<sub>2</sub>) | 25 µg/m<sup>3</sup> 24-hour average |
 | Sulfur dioxide (SO<sub>2</sub>) | 40 µg/m<sup>3</sup> 24-hour average |
-| Ozone (O<sub>3</sub>) | 100 µg/m<sup>3</sup> 8-hour average* |
+| Ozone (O<sub>3</sub>) | 100 µg/m<sup>3</sup> 8-hour average |
 | Carbon monoxide (CO) | 4 mg/m<sup>3</sup> 24-hour average |
 | Fine particulate matter (PM<sub>2.5</sub>) | 15 µg/m<sup>3</sup> 24-hour average |
 | Coarse particulate matter (PM<sub>10</sub>) | 45 µg/m<sup>3</sup> 24-hour average |
