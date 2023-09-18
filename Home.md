@@ -14,7 +14,7 @@ _Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://
 
 ### Calculation
 1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
-1. Do the following for each metropolitan area identified in the urban extents dataset:
+1. Do the following for each metropolitan area identified for each year in the urban extents dataset:
     1. Clip the population raster to the boundary of the urban extent.
     1. Sum the population values and pixel areas for all pixels within the boundary. Store the population and area values with the respective country. Values for partial pixels are proportional to the area of the portion of the pixel within the boundary.
 1. For each country, sum the populations and areas across all urban extents. Report $\frac{\sum_{ui}{pop_{total}}}{\sum_{ui}{A_{total}}}$ where sums are over each urban extent $ui$ within the country.
@@ -28,7 +28,7 @@ Spatial subsetting and pixel-level calculations were performed simultaneously wi
 ## CTY-3: Share of urban area in slums or informal settlements
 
 ### Indicator description
-Percent of urban land that was informal settlement in 2022
+Percent of urban land that was informal settlement in 2020
 
 ### Data sources
 _Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. We used the detailed 2017 version as stored in Google Earth Engine.
@@ -70,7 +70,7 @@ _GHG emissions_ [EDGAR](https://edgar.jrc.ec.europa.eu/), a project of the Europ
 ### Calculation
 We calculated this indicator as follows:
 1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
-1. Do the following for each metropolitan area identified in the urban extents dataset:
+1. Do the following for each metropolitan area identified for each year in the urban extents dataset:
     1. Clip the GHG emissions raster and the population raster to the boundary of the urban extent
     1. Sum the emissions for each GHG species and store the value with the respective country
     1. Sum the population and store the value with the respective country
@@ -106,8 +106,8 @@ _Built-up area_ The Global Human Settlement Layer [GHS-BUILT-S](https://ghsl.jrc
 
 ### Calculation
 1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
-1. Do the following for each metropolitan area identified in the urban extents dataset:
-    1. Clip the 2015 and 2020 built-up area rasters and the 2015 and 2020 population rasters to the boundary of the urban extent
+1. Do the following for each metropolitan area identified for each year in the urban extents dataset:
+    1. Clip the 2015 and 2020 built-up area rasters and the 2015 and 2020 population rasters to the boundary of the urban extent for 2015 and 2020 respectively.
     1. Store the area and population values for each year with the respective country
 1. For each country, sum the areas and the populations across all urban extents
 1. Find the rate of built-up area expansion as $\frac{\sum_{ui}{A_{2020}} - \sum_{ui}{A_{2015}}}{\sum_{ui}{A_{2015}}}$ and the rate of population growth as $\frac{\sum_{ui}{pop_{2020}} - \sum_{ui}{pop_{2015}}}{\sum_{ui}{pop_{2015}}}$, where $A_{year}$ and $pop_{year}$ are total built-up area and total population in year $year$, respectively and sums are over each urban extent $ui$ within the country.
@@ -134,7 +134,7 @@ _Vegetation_ We calculated NDVI from the [Sentinel-2](https://developers.google.
 ### Calculation
 1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
 1. We calculate each pixel's 2020 NDVI as that pixel's maximum NDVI in 2020.
-1. Do the following for each metropolitan area identified in the urban extents dataset:
+1. Do the following for each metropolitan area identified for each year in the urban extents dataset:
     1. Clip the NDVI raster to the boundary of the urban extent
     1. Store the area for which NDVI ≥ 0.4, and also the total area within the boundary
 1. For each country, sum the vegetated areas and the total areas across all urban extents
@@ -191,7 +191,7 @@ The indicator is based on exceedance days for _any_ of the six pollutants.
 #### Indicator calculation
 We calculated this indicator as follows:
 1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
-1. Do the following for each metropolitan area identified in the urban extents dataset:
+1. Do the following for each metropolitan area identified for each year in the urban extents dataset:
     1. Clip the population raster to the boundary of the urban extent.
     1. For each population pixel within the boundary, sum the product of per-pixel population and the number of exceedance days for that pixel. Also sum per-pixel population within the boundary. Population values for partial pixels are proportional to the area of the portion of the pixel within the boundary.
 1. For each country, sum the the values of the exceedance-day population product, and also the population values. Report $\frac{\sum_{ui}{ED \cdot pop}}{\sum_{ui}{pop}}$ $ED$ is the number of exceedance days and sums are over each urban extent $ui$ within the country
@@ -214,7 +214,7 @@ _Urban heat island intensity_ We use the Global Surface Urban Heat Island Intens
 ### Calculation
 We calculated this indicator as follows:
 1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
-1. Do the following for each metropolitan area identified in the urban extents dataset:
+1. Do the following for each metropolitan area for each year identified in the urban extents dataset:
     1. Clip the UHI raster to the boundary of the urban extent.
     1. For each population pixel within the boundary, sum the product of per-pixel population and UHI for that pixel. Also sum per-pixel population within the boundary. Population values for partial pixels are proportional to the area of the portion of the pixel within the boundary.
 1. For each country, sum the the values of the UHI-population product, and also the population values. Report $\frac{\sum_{ui}{UHI \cdot pop}}{\sum_{ui}{pop}}$ where sums are over each urban extent $ui$ within the country
