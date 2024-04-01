@@ -10,7 +10,7 @@ _Country boundaries_ The [Large Scale International Boundary](https://developers
 
 _Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up threshold percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city. The code used for calculations is available in [this GitHub repository](https://github.com/wri/urban_extent/).
 
-_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2020 data as stored in Google Earth Engine.
+_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2010, 2015, and 2020 data as stored in Google Earth Engine.
 
 ### Calculation
 1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
@@ -28,7 +28,7 @@ Spatial subsetting and pixel-level calculations were performed simultaneously wi
 ## CTY-3: Share of urban area in slums or informal settlements
 
 ### Indicator description
-Percent of urban land that was informal settlement in 2020
+Percent of urban land that was informal settlement in the year of interest
 
 ### Data sources
 _Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. We used the detailed 2017 version as stored in Google Earth Engine.
@@ -56,14 +56,14 @@ Spatial subsetting and pixel-level calculations were performed simultaneously wi
 ## CTY-4: Urban GHG emissions per capita
 
 ### Indicator description
-Tonnes of greenhouse gas, as CO<sub>2</sub>-equivalent, emitted per capita from urban areas in 2020
+Tonnes of greenhouse gas, as CO<sub>2</sub>-equivalent, emitted per capita from urban areas in the year of interest
 
 ### Data sources
 _Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. We used the detailed 2017 version as stored in Google Earth Engine.
 
 _Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up thresholde percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city. The code used for calculations is available in [this GitHub repository](https://github.com/wri/urban_extent/).
 
-_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2015 and 2020 data as stored in Google Earth Engine.
+_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2010, 2015, and 2020 data as stored in Google Earth Engine.
 
 _GHG emissions_ [EDGAR](https://edgar.jrc.ec.europa.eu/), a project of the European Commission, Joint Research Centre, provides annual emissions data as global rasters with 0.1 degree spatial resolution (EU 2021). Emission data are provided for carbon dioxide (disaggregated into short-cycle organic and all sources excluding short-cycle organic), methane, and nitrous oxide. (The short-term organic carbon cycle is the carbon cycle that involves the life cycles of living organisms, as opposed to carbon in fossil fuels and inorganic processes.)
 
@@ -92,7 +92,7 @@ Further methodological context is provided in Mackres et al. (2023). Spatial sub
 
 ## CTY-5: Outward expansion of built-up area over time
 ### Indicator description
-Rate of horizontal expansion of built-up areas in urban regions, divided by rate of population growth in urban regions, where rate is over the period 2015-2020. Positive values greater than 1 may indicate built-up areal expansion occurring faster than population growth, while positive values smaller than 1 may indicate slower built-up expansion compared to population growth.
+Rate of horizontal expansion of built-up areas in urban regions, divided by rate of population growth in urban regions, where rate is over the periods 2000-2005, 2005-2010, 2010-2015, and 2015-2020. Positive values greater than 1 may indicate built-up areal expansion occurring faster than population growth, while positive values smaller than 1 may indicate slower built-up expansion compared to population growth.
 
 ### Data sources
 
@@ -100,17 +100,17 @@ _Country boundaries_ The [Large Scale International Boundary](https://developers
 
 _Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up threshold percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city. The code used for calculations is available in [this GitHub repository](https://github.com/wri/urban_extent/).
 
-_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2015 and 2020 data as stored in Google Earth Engine.
+_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2000, 2010, 2015, and 2020 data as stored in Google Earth Engine.
 
 _Built-up area_ The Global Human Settlement Layer [GHS-BUILT-S](https://ghsl.jrc.ec.europa.eu/datasets.php#inline-nav-ghs_buS2023), which describe the area of built-up surfaces at a 10-meter resolution (Pesaresi and Politis 2023). Data are based on analysis of Sentinel-2 satellite imagery.
 
 ### Calculation
 1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
-1. Do the following for each metropolitan area identified for each year in the urban extents dataset:
-    1. Clip the 2015 and 2020 built-up area rasters and the 2015 and 2020 population rasters to the boundary of the urban extent for 2015 and 2020 respectively.
+1. Do the following for each metropolitan area identified for each interval between _year1_ and _year2_ (for example, between 2015 and 2020) in the urban extents dataset:
+    1. Clip the _year1_ and _year2_ built-up area rasters and the _year1_ and _year2_ population rasters to the boundary of the urban extent for _year1_ and _year2_ respectively.
     1. Store the area and population values for each year with the respective country
 1. For each country, sum the areas and the populations across all urban extents
-1. Find the rate of built-up area expansion as $\frac{\sum_{ui}{A_{2020}} - \sum_{ui}{A_{2015}}}{\sum_{ui}{A_{2015}}}$ and the rate of population growth as $\frac{\sum_{ui}{pop_{2020}} - \sum_{ui}{pop_{2015}}}{\sum_{ui}{pop_{2015}}}$, where $A_{year}$ and $pop_{year}$ are total built-up area and total population in year $year$, respectively and sums are over each urban extent $ui$ within the country.
+1. Find the rate of built-up area expansion as $\frac{\sum_{ui}{A_{year2}} - \sum_{ui}{A_{year1}}}{\sum_{ui}{A_{year1}}}$ and the rate of population growth as $\frac{\sum_{ui}{pop_{year2}} - \sum_{ui}{pop_{year1}}}{\sum_{ui}{pop_{year1}}}$, where $A_{year}$ and $pop_{year}$ are total built-up area and total population in year $year$, respectively and sums are over each urban extent $ui$ within the country.
 
 Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-5_builtarea.ipynb).
 
@@ -133,7 +133,7 @@ _Vegetation_ We calculated fractional vegetative cover $f_c$, a commonly used ve
 
 ### Calculation
 1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
-1. We calculate each pixel's 2020 NDVI as that pixel's maximum NDVI in 2020.
+1. We calculate each pixel's NDVI as that pixel's maximum NDVI in the year of interest.
 1. Do the following for each metropolitan area identified for each year in the urban extents dataset:
     1. Clip the NDVI raster to the boundary of the urban extent
     1. For each pixel within the boundary, apply the year's largest NDVI value and apply it to the above formula for $f_c$.
@@ -153,7 +153,7 @@ _Country boundaries_ The [Large Scale International Boundary](https://developers
 
 _Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up threshold percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city. The code used for calculations is available in [this GitHub repository](https://github.com/wri/urban_extent/).
 
-_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2015 and 2020 data as stored in Google Earth Engine.
+_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2010, 2015, and 2020 data as stored in Google Earth Engine.
 
 _Air pollutant concentrations_ [ECMWF Atmospheric Composition Reanalysis 4 (CAMS EAC4)](https://ads.atmosphere.copernicus.eu/cdsapp#!/dataset/cams-global-reanalysis-eac4?tab=overview) provides model- and satellite-based estimates of gas concentrations and a number of meteorological variables as a gridded dataset with global coverage at 0.75 degrees (approx. 80 km) spatial resolution. Data are available at a 3-hour temporal resolution and are regularly updated. We obtained data for surface-level nitrogen dioxide (NO<sub>2</sub>), sulfur dioxide (SO<sub>2</sub>), carbon monoxide (CO), ozone (O<sub>3</sub>), coarse particulate matter (PM<sub>10</sub>), and fine particulate matter (PM<sub>2.5</sub>).
 
@@ -171,7 +171,7 @@ We multiplied concentrations in kg-m<sup>-3</sup> by 10<sup>9</sup> to convert t
 
 #### Exceedance days
 
-For all pollutants except O<sub>3</sub>, we used resampled the three-hourly concentration data to obtain daily averages. We compared daily averages to the WHO standards below and stored the number of threshold-exceedance days for 2020. The standard for O<sub>3</sub> is expressed in terms of an 8-hour window, so we first resampled the three-hourly ozone concentration data to the eight-hour windows 0:00-8:00, 8:00-16:00, and 16:00-0:00. We then found the maximum concentration among the three windows to obtain a peak daily concentration--which we then compared to the WHO standard. The number of exceedance days is the number of days in 2020 during which the daily concentration (or peak eight-hour concentration for O<sub>3</sub> was greater than or equal to the [World Health Organization's 2021 standard](https://www.who.int/publications/i/item/9789240034228) for each pollutant.
+For all pollutants except O<sub>3</sub>, we used resampled the three-hourly concentration data to obtain daily averages. We compared daily averages to the WHO standards below and stored the number of threshold-exceedance days for the year of interest. The standard for O<sub>3</sub> is expressed in terms of an 8-hour window, so we first resampled the three-hourly ozone concentration data to the eight-hour windows 0:00-8:00, 8:00-16:00, and 16:00-0:00. We then found the maximum concentration among the three windows to obtain a peak daily concentration--which we then compared to the WHO standard. The number of exceedance days is the number of days in the year of interest during which the daily concentration (or peak eight-hour concentration for O<sub>3</sub> was greater than or equal to the [World Health Organization's 2021 standard](https://www.who.int/publications/i/item/9789240034228) for each pollutant.
 
 The indicator is based on exceedance days for _any_ of the six pollutants.
 
@@ -207,7 +207,7 @@ _Country boundaries_ The [Large Scale International Boundary](https://developers
 
 _Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up threshold percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city. The code used for calculations is available in [this GitHub repository](https://github.com/wri/urban_extent/).
 
-_Urban heat island intensity_ We use the Global Surface Urban Heat Island Intensity dataset calculated by the [Yale Center for Earth Observation](https://yceo.yale.edu/) using the method described in Chakraborty and Lee (2019). Urban heat island intensity (UHI) calculated by this method is the positive temperature difference between urban areas and their adjacent rural areas. We use the 2020 version 5 data, which is based on land cover data from the European Space Agency Climate Change Initiative and is provided at a spatial resolution of 300 meters. We use summertime values in order to detect heat extremes. We provide nighttime values, because of the importance of nighttime heat to public health (e.g. Siddiqui et al. 2021).
+_Urban heat island intensity_ We use the Global Surface Urban Heat Island Intensity dataset calculated by the [Yale Center for Earth Observation](https://yceo.yale.edu/) using the method described in Chakraborty and Lee (2019). Urban heat island intensity (UHI) calculated by this method is the positive temperature difference between urban areas and their adjacent rural areas. We use the 2010, 2015, and 2020 version 5 data, which is based on land cover data from the European Space Agency Climate Change Initiative and is provided at a spatial resolution of 300 meters. We use summertime values in order to detect heat extremes. We provide nighttime values, because of the importance of nighttime heat to public health (e.g. Siddiqui et al. 2021).
 
 ### Calculation
 We calculated this indicator as follows:
