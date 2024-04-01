@@ -121,7 +121,7 @@ Spatial subsetting and pixel-level calculations were performed in Google Earth E
 ## CTY-6: Vegetated area within metropolitan boundaries
 
 ### Indicator description
-Fraction of a country's urban areas that is vegetated
+Fraction (ranging from 0 to 1) of a country's urban areas that is vegetated
 
 ### Data sources
 
