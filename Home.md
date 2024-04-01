@@ -140,6 +140,8 @@ _Vegetation_ We calculated fractional vegetative cover $f_c$, a commonly used ve
     1. If $f_c < 0$, set $f_c = 0$. If $f_c > 1$, set $f_c = 1$.
 1. For each country, report the average $f_c$ across all urban extents, weighted by each urban extent's area.
 
+Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-6_vegetated-fraction.ipynb).
+
 
 
 ## CTY-10: Level of air pollution in cities
