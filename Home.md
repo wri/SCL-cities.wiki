@@ -121,7 +121,7 @@ Spatial subsetting and pixel-level calculations were performed in Google Earth E
 ## CTY-6: Vegetated area within metropolitan boundaries
 
 ### Indicator description
-Portion of a country's urban areas that are vegetated
+Fraction of a country's urban areas that is vegetated
 
 ### Data sources
 
@@ -129,18 +129,16 @@ _Country boundaries_ The [Large Scale International Boundary](https://developers
 
 _Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up threshold percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city. The code used for calculations is available in [this GitHub repository](https://github.com/wri/urban_extent/).
 
-_Vegetation_ We calculated NDVI from the [Sentinel-2](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2) data from 2020 as stored in Google Earth Engine. The normalized difference vegetation index (NDVI) measures the degree to which the color spectrum of reflected sunlight resembles the color spectrum reflected by green plants. For Sentinel-2 data, it is calculated as $NDVI=\frac{B8-B4}{B8+B4}$, where the B4 channel detects light with wavelength near 665 nm (red) and B8 detects light with wavelength near 842 nm (near-infrared). NDVI can take values from $-1$ to $1$, but NDVI of 0.4 or greater is commonly interpreted to be moderately to densely vegetated. Because NDVI for a single location varies with season and cloud cover, we used each pixel's highest NDVI value for 2020. The Sentinel-2 B4 and B8 channels have spatial resolution of 10m.
+_Vegetation_ We calculated fractional vegetative cover $\f_c$, a commonly used vegetation index used to estimate the fraction of land that is covered in living vegetation (Gao et al. 2020). We used the linear formulation of $\f_c$ which appears as Equation 6 in Gao et al. (2020): $\f_c = \frac{NDVI_{obs} - NDVI_{bare}}{NDVI_{dense} - NDVI_{bare}}$ where $\NDVI$ is observed normalized difference vegetation index (NDVI), $\NDVI_{bare}$ is the NDVI of bare soil, and $\NDVI_{dense}$ is the NDVI of dense vegetation. NDVI is a widely used index of photosynthetic light absorption. For $NDVI_{obs}$ we used the annual maximum value of the [MOD13Q1 V6.1](https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MOD13Q1#description) NDVI product, which is derived from data from National Oceanic and Atmospheric Administration-Advanced Very High Resolution Radiometer and stored in Google Earth Engine. These data have spatial resolution of 250 meters. We used $\NDVI_{dense} = 0.86$ and $\NDVI_{dense} = 0.05$, as estimated in Ge et al. (2008) using observed NDVI values for dense forest in Congo and desert in northern Kenya.
 
 ### Calculation
 1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
 1. We calculate each pixel's 2020 NDVI as that pixel's maximum NDVI in 2020.
 1. Do the following for each metropolitan area identified for each year in the urban extents dataset:
     1. Clip the NDVI raster to the boundary of the urban extent
-    1. Store the area for which NDVI ≥ 0.4, and also the total area within the boundary
-1. For each country, sum the vegetated areas and the total areas across all urban extents
-1. Report $\frac{\sum_{ua}{V_{ua}}}{\sum_{ua}{A_{ua}}}$ where $V_{ua}$ is each urban area $ua$'s vegetated area (NDVI ≥ 0.4), and $A_{ua}$ is each urban area's total area.
-
-Further methodological context is provided in Mackres et al. (2023).
+    1. For each pixel within the boundary, apply the year's largest NDVI value and apply it to the above formula for $\f_c$.
+    1. If $\f_c < 0$, set $\f_c = 0$. If $\f_c > 1$, set $\f_c = 1$.
+1. For each country, report the average $\f_c$ across all urban extents, weighted by each urban extent's area.
 
 
 
@@ -235,6 +233,10 @@ Spatial subsetting and pixel-level calculations were performed in Google Earth E
 Chakraborty, T. and  X. Lee. 2019. "A simplified urban-extent algorithm to characterize surface urban heat islands on a global scale and examine vegetation control on their spatiotemporal variability." _International Journal of Applied Earth Observation and Geoinformation_ 74: 269-280. [https://doi.org/10.1016/j.jag.2018.09.015](https://doi.org/10.1016/j.jag.2018.09.015).
 
 European Union (EU). 2021. European Commission, Joint Research Centre (JRC), EDGAR (Emissions Database for Global Atmospheric Research) Community GHG database, comprising IEA-EDGAR CO2, EDGAR CH4, EDGAR N2O and EDGAR F-gases version 7.0 (2022).
+
+Gao, L., Wang, X., Johnson, B.A., Tian, Q., Wang, Y., Verrelst, J., Mu, X. and Gu, X., 2020. Remote sensing algorithms for estimation of fractional vegetation cover using pure vegetation index values: A review. ISPRS Journal of Photogrammetry and Remote Sensing, 159, pp.364-377.
+
+Ge, J., Qi, J. and Lofgren, B., 2008. Use of vegetation properties from EOS observations for land‐climate modeling in East Africa. Journal of Geophysical Research: Atmospheres, 113(D15).
 
 Guzder-Williams B., E. Mackres, S. Angel, A.M. Blei, and P. Lamson-Hall. 2023. "Intra-urban land use maps for a global sample of cities from Sentinel-2 satellite imagery and computer vision." _Computers, Environment and Urban Systems_ 100: 101917. [https://doi.org/10.1016/j.compenvurbsys.2022.101917](https://doi.org/10.1016/j.compenvurbsys.2022.101917).
 
