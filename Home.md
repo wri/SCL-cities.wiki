@@ -129,16 +129,16 @@ _Country boundaries_ The [Large Scale International Boundary](https://developers
 
 _Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up threshold percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city. The code used for calculations is available in [this GitHub repository](https://github.com/wri/urban_extent/).
 
-_Vegetation_ We calculated fractional vegetative cover $\f_c$, a commonly used vegetation index used to estimate the fraction of land that is covered in living vegetation (Gao et al. 2020). We used the linear formulation of $\f_c$ which appears as Equation 6 in Gao et al. (2020): $\f_c = \frac{NDVI_{obs} - NDVI_{bare}}{NDVI_{dense} - NDVI_{bare}}$ where $\NDVI$ is observed normalized difference vegetation index (NDVI), $\NDVI_{bare}$ is the NDVI of bare soil, and $\NDVI_{dense}$ is the NDVI of dense vegetation. NDVI is a widely used index of photosynthetic light absorption. For $NDVI_{obs}$ we used the annual maximum value of the [MOD13Q1 V6.1](https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MOD13Q1#description) NDVI product, which is derived from data from National Oceanic and Atmospheric Administration-Advanced Very High Resolution Radiometer and stored in Google Earth Engine. These data have spatial resolution of 250 meters. We used $\NDVI_{dense} = 0.86$ and $\NDVI_{dense} = 0.05$, as estimated in Ge et al. (2008) using observed NDVI values for dense forest in Congo and desert in northern Kenya.
+_Vegetation_ We calculated fractional vegetative cover $f_c$, a commonly used vegetation index used to estimate the fraction of land that is covered in living vegetation (Gao et al. 2020). We used the linear formulation of $f_c$ which appears as Equation 6 in Gao et al. (2020): $f_c = \frac{NDVI_{obs} - NDVI_{bare}}{NDVI_{dense} - NDVI_{bare}}$ where $NDVI$ is observed normalized difference vegetation index (NDVI), $NDVI_{bare}$ is the NDVI of bare soil, and $NDVI_{dense}$ is the NDVI of dense vegetation. NDVI is a widely used index of photosynthetic light absorption. For $NDVI_{obs}$ we used the annual maximum value of the [MOD13Q1 V6.1](https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MOD13Q1#description) NDVI product, which is derived from data from National Oceanic and Atmospheric Administration-Advanced Very High Resolution Radiometer and stored in Google Earth Engine. These data have spatial resolution of 250 meters. We used $NDVI_{dense} = 0.86$ and $NDVI_{dense} = 0.05$, as estimated in Ge et al. (2008) using observed NDVI values for dense forest in Congo and desert in northern Kenya.
 
 ### Calculation
 1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
 1. We calculate each pixel's 2020 NDVI as that pixel's maximum NDVI in 2020.
 1. Do the following for each metropolitan area identified for each year in the urban extents dataset:
     1. Clip the NDVI raster to the boundary of the urban extent
-    1. For each pixel within the boundary, apply the year's largest NDVI value and apply it to the above formula for $\f_c$.
-    1. If $\f_c < 0$, set $\f_c = 0$. If $\f_c > 1$, set $\f_c = 1$.
-1. For each country, report the average $\f_c$ across all urban extents, weighted by each urban extent's area.
+    1. For each pixel within the boundary, apply the year's largest NDVI value and apply it to the above formula for $f_c$.
+    1. If $f_c < 0$, set $f_c = 0$. If $f_c > 1$, set $f_c = 1$.
+1. For each country, report the average $f_c$ across all urban extents, weighted by each urban extent's area.
 
 
 
