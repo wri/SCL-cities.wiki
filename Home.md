@@ -104,6 +104,9 @@ _Urban extents_ Methods used to generate the urban extent boundaries are based o
 
 _Built-up area_ The Global Human Settlement Layer [GHS-BUILT-S](https://ghsl.jrc.ec.europa.eu/datasets.php#inline-nav-ghs_buS2023), which describe the area of built-up surfaces at a 10-meter resolution (Pesaresi and Politis 2023). Data are based on analysis of Sentinel-2 satellite imagery.
 
+_Population_ The [GHS-POP R2023A](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php) gridded population dataset, which is based on census data and analysis of built-up area as reflected in GHS-BUILT-S. We used the 2000, 2010, 2015, and 2020 data.
+
+
 ### Calculation
 1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
 1. Do the following for each metropolitan area identified for each interval between _year1_ and _year2_ (for example, between 2015 and 2020) in the urban extents dataset:
