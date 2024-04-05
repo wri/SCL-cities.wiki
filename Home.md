@@ -10,7 +10,8 @@ _Country boundaries_ The [Large Scale International Boundary](https://developers
 
 _Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up threshold percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city. The code used for calculations is available in [this GitHub repository](https://github.com/wri/urban_extent/).
 
-_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2010, 2015, and 2020 data as stored in Google Earth Engine.
+~_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2010, 2015, and 2020 data as stored in Google Earth Engine.~
+_Population_ The [GHS-POP R2023A](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php) gridded population dataset, which is based on census data and analysis of built-up area as reflected in [GHS-BUILT-S](https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php). We used the 2000, 2010, 2015, and 2020 data.
 
 ### Calculation
 1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
@@ -63,7 +64,8 @@ _Country boundaries_ The [Large Scale International Boundary](https://developers
 
 _Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up thresholde percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city. The code used for calculations is available in [this GitHub repository](https://github.com/wri/urban_extent/).
 
-_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2010, 2015, and 2020 data as stored in Google Earth Engine.
+~_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2010, 2015, and 2020 data as stored in Google Earth Engine.~
+_Population_ The [GHS-POP R2023A](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php) gridded population dataset, which is based on census data and analysis of built-up area as reflected in [GHS-BUILT-S](https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php). We used the 2000, 2010, 2015, and 2020 data.
 
 _GHG emissions_ [EDGAR](https://edgar.jrc.ec.europa.eu/), a project of the European Commission, Joint Research Centre, provides annual emissions data as global rasters with 0.1 degree spatial resolution (EU 2021). Emission data are provided for carbon dioxide (disaggregated into short-cycle organic and all sources excluding short-cycle organic), methane, and nitrous oxide. (The short-term organic carbon cycle is the carbon cycle that involves the life cycles of living organisms, as opposed to carbon in fossil fuels and inorganic processes.)
 
@@ -121,7 +123,7 @@ Spatial subsetting and pixel-level calculations were performed in Google Earth E
 * In order to align with [SDG indicator 11.3.1](https://sdgs.un.org/goals/goal11), this indicator is expressed as a quotient of rates. A positive value of this indicator might indicate growth of both built-up area and population, but it might also indicate shrinkage of both. We do not expect built-up area to shrink over time, but please be aware of the possibility.
 * A positive large quotient can be large because its dividend is large or because its divisor is small. Because of this ambiguity, comparisons of this indicator between different countries should only be made with caution.
 
-## CTY-6: Vegetated area within metropolitan boundaries
+~## CTY-6: Vegetated area within metropolitan boundaries
 
 ### Indicator description
 Fraction (ranging from 0 to 1) of a country's urban areas that is vegetated
@@ -143,7 +145,7 @@ _Vegetation_ We calculated fractional vegetative cover $f_c$, a commonly used ve
     1. If $f_c < 0$, set $f_c = 0$. If $f_c > 1$, set $f_c = 1$.
 1. For each country, report the average $f_c$ across all urban extents, weighted by each urban extent's area.
 
-Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-6_vegetated-fraction.ipynb).
+Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-6_vegetated-fraction.ipynb).~
 
 
 
@@ -158,7 +160,8 @@ _Country boundaries_ The [Large Scale International Boundary](https://developers
 
 _Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up threshold percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city. The code used for calculations is available in [this GitHub repository](https://github.com/wri/urban_extent/).
 
-_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2010, 2015, and 2020 data as stored in Google Earth Engine.
+~_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2010, 2015, and 2020 data as stored in Google Earth Engine.~
+_Population_ The [GHS-POP R2023A](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php) gridded population dataset, which is based on census data and analysis of built-up area as reflected in [GHS-BUILT-S](https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php). We used the 2000, 2010, 2015, and 2020 data.
 
 _Air pollutant concentrations_ [ECMWF Atmospheric Composition Reanalysis 4 (CAMS EAC4)](https://ads.atmosphere.copernicus.eu/cdsapp#!/dataset/cams-global-reanalysis-eac4?tab=overview) provides model- and satellite-based estimates of gas concentrations and a number of meteorological variables as a gridded dataset with global coverage at 0.75 degrees (approx. 80 km) spatial resolution. Data are available at a 3-hour temporal resolution and are regularly updated. We obtained data for surface-level nitrogen dioxide (NO<sub>2</sub>), sulfur dioxide (SO<sub>2</sub>), carbon monoxide (CO), ozone (O<sub>3</sub>), coarse particulate matter (PM<sub>10</sub>), and fine particulate matter (PM<sub>2.5</sub>).
 
@@ -213,6 +216,8 @@ _Country boundaries_ The [Large Scale International Boundary](https://developers
 _Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up threshold percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city. The code used for calculations is available in [this GitHub repository](https://github.com/wri/urban_extent/).
 
 _Urban heat island intensity_ We use the Global Surface Urban Heat Island Intensity dataset calculated by the [Yale Center for Earth Observation](https://yceo.yale.edu/) using the method described in Chakraborty and Lee (2019). Urban heat island intensity (UHI) calculated by this method is the positive temperature difference between urban areas and their adjacent rural areas. We use the 2010, 2015, and 2020 version 5 data, which is based on land cover data from the European Space Agency Climate Change Initiative and is provided at a spatial resolution of 300 meters. We use summertime values in order to detect heat extremes. We provide nighttime values, because of the importance of nighttime heat to public health (e.g. Siddiqui et al. 2021).
+
+_Population_ The [GHS-POP R2023A](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php) gridded population dataset, which is based on census data and analysis of built-up area as reflected in [GHS-BUILT-S](https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php). We used the 2000, 2010, 2015, and 2020 data.
 
 ### Calculation
 We calculated this indicator as follows:
