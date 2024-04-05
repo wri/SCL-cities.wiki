@@ -11,6 +11,7 @@ _Country boundaries_ The [Large Scale International Boundary](https://developers
 _Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up threshold percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city. The code used for calculations is available in [this GitHub repository](https://github.com/wri/urban_extent/).
 
 ~_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2010, 2015, and 2020 data as stored in Google Earth Engine.~
+
 _Population_ The [GHS-POP R2023A](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php) gridded population dataset, which is based on census data and analysis of built-up area as reflected in [GHS-BUILT-S](https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php). We used the 2000, 2010, 2015, and 2020 data.
 
 ### Calculation
@@ -65,6 +66,7 @@ _Country boundaries_ The [Large Scale International Boundary](https://developers
 _Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up thresholde percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city. The code used for calculations is available in [this GitHub repository](https://github.com/wri/urban_extent/).
 
 ~_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2010, 2015, and 2020 data as stored in Google Earth Engine.~
+
 _Population_ The [GHS-POP R2023A](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php) gridded population dataset, which is based on census data and analysis of built-up area as reflected in [GHS-BUILT-S](https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php). We used the 2000, 2010, 2015, and 2020 data.
 
 _GHG emissions_ [EDGAR](https://edgar.jrc.ec.europa.eu/), a project of the European Commission, Joint Research Centre, provides annual emissions data as global rasters with 0.1 degree spatial resolution (EU 2021). Emission data are provided for carbon dioxide (disaggregated into short-cycle organic and all sources excluding short-cycle organic), methane, and nitrous oxide. (The short-term organic carbon cycle is the carbon cycle that involves the life cycles of living organisms, as opposed to carbon in fossil fuels and inorganic processes.)
@@ -92,7 +94,7 @@ Further methodological context is provided in Mackres et al. (2023). Spatial sub
 * Different GHG species have different lifetimes and energy-absorption behaviors. Using a 100-year GWP to express all emissions in terms of CO<sub>2</sub>e obscures these differences.
 
 
-## CTY-5: Outward expansion of built-up area over time
+~## CTY-5: Outward expansion of built-up area over time
 ### Indicator description
 Rate of horizontal expansion of built-up areas in urban regions, divided by rate of population growth in urban regions, where rate is over the periods 2000-2005, 2005-2010, 2010-2015, and 2015-2020. Positive values greater than 1 may indicate built-up areal expansion occurring faster than population growth, while positive values smaller than 1 may indicate slower built-up expansion compared to population growth.
 
@@ -101,8 +103,6 @@ Rate of horizontal expansion of built-up areas in urban regions, divided by rate
 _Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. We used the detailed 2017 version as stored in Google Earth Engine.
 
 _Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up threshold percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city. The code used for calculations is available in [this GitHub repository](https://github.com/wri/urban_extent/).
-
-~_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2000, 2010, 2015, and 2020 data as stored in Google Earth Engine.~
 
 _Built-up area_ The Global Human Settlement Layer [GHS-BUILT-S](https://ghsl.jrc.ec.europa.eu/datasets.php#inline-nav-ghs_buS2023), which describe the area of built-up surfaces at a 10-meter resolution (Pesaresi and Politis 2023). Data are based on analysis of Sentinel-2 satellite imagery.
 
@@ -121,7 +121,36 @@ Spatial subsetting and pixel-level calculations were performed in Google Earth E
 
 ### Limitations
 * In order to align with [SDG indicator 11.3.1](https://sdgs.un.org/goals/goal11), this indicator is expressed as a quotient of rates. A positive value of this indicator might indicate growth of both built-up area and population, but it might also indicate shrinkage of both. We do not expect built-up area to shrink over time, but please be aware of the possibility.
-* A positive large quotient can be large because its dividend is large or because its divisor is small. Because of this ambiguity, comparisons of this indicator between different countries should only be made with caution.
+* A positive large quotient can be large because its dividend is large or because its divisor is small. Because of this ambiguity, comparisons of this indicator between different countries should only be made with caution.~
+
+##CTY-5.2: Rate of change of land consumption per person
+
+### Indicator description
+Land consumption per person $C$ is the ratio of land area to the population. It is the reciprocal of population density. This indicator is the rate of change of the exponential growth rates of $C$ between the years of interest. We calculate this indicator based on built-up land.
+
+### Data sources
+
+_Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. We used the detailed 2017 version as stored in Google Earth Engine.
+
+_Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up threshold percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city. The code used for calculations is available in [this GitHub repository](https://github.com/wri/urban_extent/).
+
+_Built-up area_ The Global Human Settlement Layer [GHS-BUILT-S](https://ghsl.jrc.ec.europa.eu/datasets.php#inline-nav-ghs_buS2023), which describe the area of built-up surfaces at a 10-meter resolution (Pesaresi and Politis 2023). Data are based on analysis of Sentinel-2 satellite imagery.
+
+_Population_ The [GHS-POP R2023A](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php) gridded population dataset, which is based on census data and analysis of built-up area as reflected in GHS-BUILT-S. We used the 2000, 2010, 2015, and 2020 data.
+
+
+### Calculation
+1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
+1. Do the following for each metropolitan area identified for each interval between _year1_ and _year2_ (for example, between 2015 and 2020) in the urban extents dataset:
+    1. Clip the _year1_ and _year2_ built-up area rasters and the _year1_ and _year2_ population rasters to the boundary of the urban extent for _year1_ and _year2_ respectively.
+    1. Store the area and population values for each year with the respective country
+1. For each country, sum the built-up areas and the populations across all urban extents
+1. Find the land consumption per person $C = frac{A}{P}$ where $A$ is the sum of a country's built-up area and $P$ is population.
+1. For years $y_1$ and $y_2$ with $y_2 > y_1$, calculate the indicator as $\Delta C = \frac{\ln (\frac{C_2}{C_1})}{y_2 - y_1}$.
+
+Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-5_builtarea.ipynb).
+
+
 
 ~## CTY-6: Vegetated area within metropolitan boundaries
 
@@ -161,6 +190,7 @@ _Country boundaries_ The [Large Scale International Boundary](https://developers
 _Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up threshold percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city. The code used for calculations is available in [this GitHub repository](https://github.com/wri/urban_extent/).
 
 ~_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2010, 2015, and 2020 data as stored in Google Earth Engine.~
+
 _Population_ The [GHS-POP R2023A](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php) gridded population dataset, which is based on census data and analysis of built-up area as reflected in [GHS-BUILT-S](https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php). We used the 2000, 2010, 2015, and 2020 data.
 
 _Air pollutant concentrations_ [ECMWF Atmospheric Composition Reanalysis 4 (CAMS EAC4)](https://ads.atmosphere.copernicus.eu/cdsapp#!/dataset/cams-global-reanalysis-eac4?tab=overview) provides model- and satellite-based estimates of gas concentrations and a number of meteorological variables as a gridded dataset with global coverage at 0.75 degrees (approx. 80 km) spatial resolution. Data are available at a 3-hour temporal resolution and are regularly updated. We obtained data for surface-level nitrogen dioxide (NO<sub>2</sub>), sulfur dioxide (SO<sub>2</sub>), carbon monoxide (CO), ozone (O<sub>3</sub>), coarse particulate matter (PM<sub>10</sub>), and fine particulate matter (PM<sub>2.5</sub>).
