@@ -94,7 +94,7 @@ Further methodological context is provided in Mackres et al. (2023). Spatial sub
 * Different GHG species have different lifetimes and energy-absorption behaviors. Using a 100-year GWP to express all emissions in terms of CO<sub>2</sub>e obscures these differences.
 
 
-~## CTY-5: Outward expansion of built-up area over time
+## CTY-5: Outward expansion of built-up area over time (REPLACED BY CTY-5.2)
 ### Indicator description
 Rate of horizontal expansion of built-up areas in urban regions, divided by rate of population growth in urban regions, where rate is over the periods 2000-2005, 2005-2010, 2010-2015, and 2015-2020. Positive values greater than 1 may indicate built-up areal expansion occurring faster than population growth, while positive values smaller than 1 may indicate slower built-up expansion compared to population growth.
 
@@ -121,7 +121,7 @@ Spatial subsetting and pixel-level calculations were performed in Google Earth E
 
 ### Limitations
 * In order to align with [SDG indicator 11.3.1](https://sdgs.un.org/goals/goal11), this indicator is expressed as a quotient of rates. A positive value of this indicator might indicate growth of both built-up area and population, but it might also indicate shrinkage of both. We do not expect built-up area to shrink over time, but please be aware of the possibility.
-* A positive large quotient can be large because its dividend is large or because its divisor is small. Because of this ambiguity, comparisons of this indicator between different countries should only be made with caution.~
+* A positive large quotient can be large because its dividend is large or because its divisor is small. Because of this ambiguity, comparisons of this indicator between different countries should only be made with caution.
 
 ##CTY-5.2: Rate of change of land consumption per person
 
@@ -145,36 +145,10 @@ _Population_ The [GHS-POP R2023A](https://human-settlement.emergency.copernicus.
     1. Clip the _year1_ and _year2_ built-up area rasters and the _year1_ and _year2_ population rasters to the boundary of the urban extent for _year1_ and _year2_ respectively.
     1. Store the area and population values for each year with the respective country
 1. For each country, sum the built-up areas and the populations across all urban extents
-1. Find the land consumption per person $C = frac{A}{P}$ where $A$ is the sum of a country's built-up area and $P$ is population.
+1. Find the land consumption per person $C = \frac{A}{P}$ where $A$ is the sum of a country's built-up area and $P$ is population.
 1. For years $y_1$ and $y_2$ with $y_2 > y_1$, calculate the indicator as $\Delta C = \frac{\ln (\frac{C_2}{C_1})}{y_2 - y_1}$.
 
 Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-5_builtarea.ipynb).
-
-
-
-~## CTY-6: Vegetated area within metropolitan boundaries
-
-### Indicator description
-Fraction (ranging from 0 to 1) of a country's urban areas that is vegetated
-
-### Data sources
-
-_Country boundaries_ The [Large Scale International Boundary](https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_2017) (LSIB), produced by the United States Department of State, Office of the Geographer. We used the detailed 2017 version as stored in Google Earth Engine.
-
-_Urban extents_ Methods used to generate the urban extent boundaries are based on the methods developed for the 2016 edition of the [Atlas of Urban Expansion](http://www.atlasofurbanexpansion.org/data) (AUE). Inputs used are the global database of city centroids developed by the AUE team and the BUILT-S built-up surface product from that [GHSL Data Package P2023](https://ghsl.jrc.ec.europa.eu/datasets.php), with a built-up threshold percentage of 10% or greater. Starting from the city centroid, the algorithm identifies urban built-up clusters of sufficient proximity to each other to generate an urban extent for each city. The code used for calculations is available in [this GitHub repository](https://github.com/wri/urban_extent/).
-
-_Vegetation_ We calculated fractional vegetative cover $f_c$, a commonly used vegetation index used to estimate the fraction of land that is covered in living vegetation (Gao et al. 2020). We used the linear formulation of $f_c$ which appears as Equation 6 in Gao et al. (2020): $f_c = \frac{NDVI_{obs} - NDVI_{bare}}{NDVI_{dense} - NDVI_{bare}}$ where $NDVI_{obs}$ is observed NDVI, $NDVI_{bare}$ is the NDVI of bare soil, and $NDVI_{dense}$ is the NDVI of dense vegetation. NDVI is normalized difference vegetation index, a widely used index of photosynthetic light absorption. For $NDVI_{obs}$ we used the annual maximum value of the [MOD13Q1 V6.1](https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MOD13Q1#description) NDVI product, which is derived from [Terra MODIS data](https://ladsweb.modaps.eosdis.nasa.gov/filespec/MODIS/61/MOD13A2) and stored in Google Earth Engine. These data have spatial resolution of 250 meters. We used $NDVI_{dense} = 0.86$ and $NDVI_{dense} = 0.05$, as estimated in Ge et al. (2008) using observed NDVI values for dense forest in Congo for desert in northern Kenya as empirical standards.
-
-### Calculation
-1. We used the metropolitan areas identified in the urban extent dataset to generate a set of polygons that (1) do not overlap with each other and (2) do not cross international borders.
-1. We calculate each pixel's NDVI as that pixel's maximum NDVI in the year of interest.
-1. Do the following for each metropolitan area identified for each year in the urban extents dataset:
-    1. Clip the NDVI raster to the boundary of the urban extent
-    1. For each pixel within the boundary, apply the year's largest NDVI value and apply it to the above formula for $f_c$.
-    1. If $f_c < 0$, set $f_c = 0$. If $f_c > 1$, set $f_c = 1$.
-1. For each country, report the average $f_c$ across all urban extents, weighted by each urban extent's area.
-
-Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-6_vegetated-fraction.ipynb).~
 
 
 
