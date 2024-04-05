@@ -123,7 +123,9 @@ Spatial subsetting and pixel-level calculations were performed in Google Earth E
 * In order to align with [SDG indicator 11.3.1](https://sdgs.un.org/goals/goal11), this indicator is expressed as a quotient of rates. A positive value of this indicator might indicate growth of both built-up area and population, but it might also indicate shrinkage of both. We do not expect built-up area to shrink over time, but please be aware of the possibility.
 * A positive large quotient can be large because its dividend is large or because its divisor is small. Because of this ambiguity, comparisons of this indicator between different countries should only be made with caution.
 
-##CTY-5.2: Rate of change of land consumption per person
+
+
+## CTY-5.2: Rate of change of land consumption per person
 
 ### Indicator description
 Land consumption per person $C$ is the ratio of land area to the population. It is the reciprocal of population density. This indicator is the rate of change of the exponential growth rates of $C$ between the years of interest. We calculate this indicator based on built-up land.
