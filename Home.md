@@ -128,7 +128,7 @@ Spatial subsetting and pixel-level calculations were performed in Google Earth E
 ## CTY-5.2: Rate of change of land consumption per person
 
 ### Indicator description
-Land consumption per person $C$ is the ratio of land area to the population. It is the reciprocal of population density. This indicator is the rate of change of the exponential growth rates of $C$ between the years of interest. We calculate this indicator based on built-up land.
+Land consumption per person $C$ is the ratio of land area to the population. It is the reciprocal of population density, and it is a measure of how much land is used per person. $C$ changes at some rate $R$, which changes over time. This indicator is the rate of change of $R$. Reported as a percent, this indicator is negative when land is used more efficiently (that is, less land is used per person) over time.
 
 ### Data sources
 
@@ -148,7 +148,7 @@ _Population_ The [GHS-POP R2023A](https://human-settlement.emergency.copernicus.
     1. Store the area and population values for each year with the respective country
 1. For each country, sum the built-up areas and the populations across all urban extents
 1. Find the land consumption per person $C = \frac{A}{P}$ where $A$ is the sum of a country's built-up area and $P$ is population.
-1. For years $y_1$ and $y_2$ with $y_2 > y_1$, calculate the indicator as $\Delta C = \frac{\ln (\frac{C_2}{C_1})}{y_2 - y_1}$.
+1. The exponential rate of change of $C$ is $R = \ln C$. The indicator is $\frac{R2 - R1}{t2 - t1}$ where $t_2 > t_1$. This is equivalent to $\frac{\ln (\frac{C_2}{C_1})}{t_2 - t_1}$.
 
 Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-5_builtarea.ipynb).
 
