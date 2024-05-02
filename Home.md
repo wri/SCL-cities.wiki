@@ -150,7 +150,7 @@ _Population_ The [GHS-POP R2023A](https://human-settlement.emergency.copernicus.
 1. Find the land consumption per person $C = \frac{A}{P}$ where $A$ is the sum of a country's built-up area and $P$ is population.
 1. The exponential rate of change of $C$ is $R = \ln C$. The indicator is $\frac{R2 - R1}{t2 - t1}$ where $t_2 > t_1$. This is equivalent to $\frac{\ln (\frac{C_2}{C_1})}{t_2 - t_1}$.
 
-Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-5.1_density-ratechange.ipynb).
+Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-5_builtarea.ipynb).
 
 
 
