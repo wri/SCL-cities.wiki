@@ -128,7 +128,7 @@ Spatial subsetting and pixel-level calculations were performed in Google Earth E
 ## CTY-5.2: ~Rate of change of~ land consumption per person
 
 ### Indicator description
-Land consumption per person $C$ is the ratio of land area to the population. It is the reciprocal of population density, and it is a measure of how much land is used per person. $C$ changes at some rate $R$, which itself changes over time. This indicator is the rate of change of $R$. Reported as a percent, this indicator is negative when land is used more efficiently (that is, less land is used per person) over time.
+Land consumption per person $C$ is the ratio of land area to the population. It is the reciprocal of population density, and it is a measure of how much land is used per person. $C$ changes at some rate $R$, which itself changes over time. ~This indicator is the rate of change of $R$. ~ Reported ~as a percent, this indicator is negative when land is used more efficiently (that is, less land is used per person) over time.~ It is reported in units of square meters per person.
 
 ### Data sources
 
