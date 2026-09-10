@@ -69,7 +69,7 @@ _Urban extents_ Methods used to generate the urban extent boundaries are based o
 
 _Population_ The [GHS-POP R2023A](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php) gridded population dataset, which is based on census data and analysis of built-up area as reflected in [GHS-BUILT-S](https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php). We used the 2000, 2010, 2015, and 2020 data.
 
-_GHG emissions_ [EDGAR](https://edgar.jrc.ec.europa.eu/), a project of the European Commission, Joint Research Centre, provides annual emissions data as global rasters with 0.1 degree spatial resolution (EU 2021). Emission data are provided for carbon dioxide (disaggregated into short-cycle organic and all sources excluding short-cycle organic), methane, and nitrous oxide. (The short-term organic carbon cycle is the carbon cycle that involves the life cycles of living organisms, as opposed to carbon in fossil fuels and inorganic processes.)
+_GHG emissions_ [EDGAR_2025_GHG](https://edgar.jrc.ec.europa.eu/dataset_ghg2025), a project of the European Commission, Joint Research Centre, provides annual emissions data as global rasters with 0.1 degree spatial resolution (EU 2021). Emission data are provided for carbon dioxide (disaggregated into short-cycle organic and all sources excluding short-cycle organic), methane, and nitrous oxide. (The short-term organic carbon cycle is the carbon cycle that involves the life cycles of living organisms, as opposed to carbon in fossil fuels and inorganic processes.)
 
 ### Calculation
 We calculated this indicator as follows:
@@ -78,14 +78,9 @@ We calculated this indicator as follows:
     1. Clip the GHG emissions raster and the population raster to the boundary of the urban extent
     1. Sum the emissions for each GHG species and store the value with the respective country
     1. Sum the population and store the value with the respective country
-1. For each country, sum the emissions of each GHG species, and convert to CO<sub2</sub>-equivalent (CO<sub>2</sub>e) using the 100-year global warming potential (GWP<sub>100</sub>) according to the table below
+1. ~For each country, sum the emissions of each GHG species, and convert to CO<sub2</sub>-equivalent (CO<sub>2</sub>e) using the 100-year global warming potential (GWP<sub>100</sub>) according to the table below~ The EDGAR_2025_GHG dataset reports emissions of all species in CO2e, using custom emission factors
 1. For each country, report $\frac{\sum_{ui}{CO_2e}}{\sum_{ui}{pop}}$ where sums are over each urban extent $ui$ within the country
 
-| GHG species |  GWP<sub>100</sub> | GWP source |
-|------|------------|----------------|
-| Methane (CH<sub>4</sub>) | 28 | [IPCC AR5](https://www.ipcc.ch/site/assets/uploads/2018/02/WG1AR5_Chapter08_FINAL.pdf)  Table 8.A.1 |
-| Carbon dioxide (CO<sub>2</sub>) | 1 | definition of GWP |
-| Nitrous oxide (N<sub>2</sub>O) | 273 | [IPCC AR5](https://www.ipcc.ch)  |
 
 Further methodological context is provided in Mackres et al. (2023). Spatial subsetting and pixel-level calculations were performed in Google Earth Engine using [this script](https://github.com/wri/SCL-cities/blob/main/CTY-4_GHGemissions.ipynb).
 
@@ -167,7 +162,7 @@ _Urban extents_ Methods used to generate the urban extent boundaries are based o
 
 ~_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2010, 2015, and 2020 data as stored in Google Earth Engine.~
 
-_Population_ The [GHS-POP R2023A](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php) gridded population dataset, which is based on census data and analysis of built-up area as reflected in [GHS-BUILT-S](https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php). We used the 2000, 2010, 2015, and 2020 data.
+_Population_ The [GHS-POP R2023A](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php) gridded population dataset, which is based on census data and analysis of built-up area as reflected in [GHS-BUILT-S](https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php). We used the 2000, 2010, 2015, 2020 data, and the 2025 data for the 2024 calculation.
 
 _Air pollutant concentrations_ [ECMWF Atmospheric Composition Reanalysis 4 (CAMS EAC4)](https://ads.atmosphere.copernicus.eu/cdsapp#!/dataset/cams-global-reanalysis-eac4?tab=overview) provides model- and satellite-based estimates of gas concentrations and a number of meteorological variables as a gridded dataset with global coverage at 0.75 degrees (approx. 80 km) spatial resolution. Data are available at a 3-hour temporal resolution and are regularly updated. We obtained data for surface-level nitrogen dioxide (NO<sub>2</sub>), sulfur dioxide (SO<sub>2</sub>), carbon monoxide (CO), ozone (O<sub>3</sub>), coarse particulate matter (PM<sub>10</sub>), and fine particulate matter (PM<sub>2.5</sub>).
 
