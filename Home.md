@@ -67,7 +67,7 @@ _Urban extents_ Methods used to generate the urban extent boundaries are based o
 
 ~_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2010, 2015, and 2020 data as stored in Google Earth Engine.~
 
-_Population_ The [GHS-POP R2023A](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php) gridded population dataset, which is based on census data and analysis of built-up area as reflected in [GHS-BUILT-S](https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php). We used the 2000, 2010, 2015, and 2020 data.
+_Population_ The [GHS-POP R2023A](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php) gridded population dataset, which is based on census data and analysis of built-up area as reflected in [GHS-BUILT-S](https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php). We used the 2000, 2010, 2015, and 2020 data. For the 2024 indicator calculation, we used the 2025 GHSL data.
 
 _GHG emissions_ [EDGAR_2025_GHG](https://edgar.jrc.ec.europa.eu/dataset_ghg2025), a project of the European Commission, Joint Research Centre, provides annual emissions data as global rasters with 0.1 degree spatial resolution (EU 2021). Emission data are provided for carbon dioxide (disaggregated into short-cycle organic and all sources excluding short-cycle organic), methane, and nitrous oxide. (The short-term organic carbon cycle is the carbon cycle that involves the life cycles of living organisms, as opposed to carbon in fossil fuels and inorganic processes.)
 
@@ -162,7 +162,7 @@ _Urban extents_ Methods used to generate the urban extent boundaries are based o
 
 ~_Population_ [WorldPop](https://worldpop.org/)'s [100m Gridded dataset](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop), which is based on national census data and machine-learning analysis of satellite imagery. We used the 2010, 2015, and 2020 data as stored in Google Earth Engine.~
 
-_Population_ The [GHS-POP R2023A](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php) gridded population dataset, which is based on census data and analysis of built-up area as reflected in [GHS-BUILT-S](https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php). We used the 2000, 2010, 2015, 2020 data, and the 2025 data for the 2024 calculation.
+_Population_ The [GHS-POP R2023A](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php) gridded population dataset, which is based on census data and analysis of built-up area as reflected in [GHS-BUILT-S](https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php). We used the 2000, 2010, 2015, 2020, and 2025 data.
 
 _Air pollutant concentrations_ [ECMWF Atmospheric Composition Reanalysis 4 (CAMS EAC4)](https://ads.atmosphere.copernicus.eu/cdsapp#!/dataset/cams-global-reanalysis-eac4?tab=overview) provides model- and satellite-based estimates of gas concentrations and a number of meteorological variables as a gridded dataset with global coverage at 0.75 degrees (approx. 80 km) spatial resolution. Data are available at a 3-hour temporal resolution and are regularly updated. We obtained data for surface-level nitrogen dioxide (NO<sub>2</sub>), sulfur dioxide (SO<sub>2</sub>), carbon monoxide (CO), ozone (O<sub>3</sub>), coarse particulate matter (PM<sub>10</sub>), and fine particulate matter (PM<sub>2.5</sub>).
 
